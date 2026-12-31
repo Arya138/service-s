@@ -1,0 +1,3530 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10172a">
+<title>Arya Accounting | Business Management</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root{
+ --bg:#0b1020;
+ --panel:#121a2d;
+ --card:#172238;
+ --border:#26334c;
+ --text:#edf2ff;
+ --muted:#8b9bb8;
+ --primary:#8466ff;
+ --cyan:#19c6d9;
+ --green:#19c995;
+ --red:#ff637d;
+ --orange:#ffb454;
+ --shadow:0 12px 35px #0003;
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:'Vazirmatn',Tahoma,sans-serif;
+ font-size:14px;
+}
+
+button,input,select,textarea{
+ font-family:inherit;
+}
+
+button{cursor:pointer}
+
+.app{
+ display:flex;
+ min-height:100vh;
+}
+
+.sidebar{
+ width:255px;
+ background:#10182a;
+ border-left:1px solid var(--border);
+ position:fixed;
+ top:0;
+ bottom:0;
+ right:0;
+ padding:22px 15px;
+ overflow-y:auto;
+ z-index:20;
+ transition:.3s;
+}
+
+.logo{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:10px 8px 25px;
+ border-bottom:1px solid var(--border);
+ margin-bottom:22px;
+}
+
+.logo-icon{
+ width:48px;
+ height:48px;
+ border-radius:15px;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(135deg,#8565ff,#15c7d8);
+ font-size:25px;
+ font-weight:800;
+ box-shadow:0 8px 25px #795cff55;
+}
+
+.logo h2{
+ font-size:19px;
+ margin:0;
+ letter-spacing:1px;
+}
+
+.logo small{
+ display:block;
+ color:var(--muted);
+ font-size:9px;
+ margin-top:3px;
+}
+
+.menu-label{
+ color:#71809e;
+ font-size:10px;
+ padding:12px 12px 7px;
+}
+
+.nav-btn{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ width:100%;
+ padding:12px;
+ border:0;
+ background:transparent;
+ color:#aab8d2;
+ border-radius:11px;
+ margin-bottom:4px;
+ text-align:right;
+ transition:.2s;
+}
+
+.nav-btn:hover{
+ background:#ffffff0b;
+ color:white;
+}
+
+.nav-btn.active{
+ background:linear-gradient(100deg,#7657ec33,#19c6d922);
+ color:white;
+ border-right:3px solid var(--primary);
+}
+
+.nav-icon{
+ width:25px;
+ font-size:18px;
+ text-align:center;
+}
+
+.main{
+ flex:1;
+ margin-right:255px;
+ min-width:0;
+}
+
+.topbar{
+ height:75px;
+ padding:0 25px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--border);
+ background:#10182ad9;
+ position:sticky;
+ top:0;
+ z-index:10;
+ backdrop-filter:blur(15px);
+}
+
+.top-left,.top-right{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.page-title{
+ font-size:17px;
+ font-weight:700;
+}
+
+.icon-btn{
+ background:var(--card);
+ color:var(--text);
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:9px 13px;
+}
+
+.content{
+ padding:25px;
+ max-width:1600px;
+ margin:auto;
+}
+
+.welcome{
+ background:
+ radial-gradient(circle at 85% 20%,#ffffff18,transparent 35%),
+ linear-gradient(110deg,#4933a8,#116f86);
+ border-radius:20px;
+ padding:27px;
+ margin-bottom:24px;
+ position:relative;
+ overflow:hidden;
+}
+
+.welcome h2{
+ margin:0 0 7px;
+ font-size:22px;
+}
+
+.welcome p{
+ margin:0;
+ color:#e0eaff;
+ font-size:12px;
+}
+
+.welcome-badge{
+ display:inline-block;
+ background:#ffffff20;
+ padding:6px 12px;
+ border-radius:20px;
+ margin-top:15px;
+ font-size:11px;
+}
+
+.section-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:25px 0 15px;
+ gap:10px;
+}
+
+.section-title h3{
+ font-size:15px;
+ margin:0;
+}
+
+.muted{color:var(--muted)}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:14px;
+}
+
+.stat-card{
+ background:linear-gradient(145deg,#19253d,#121b2d);
+ border:1px solid var(--border);
+ padding:19px;
+ border-radius:17px;
+ box-shadow:var(--shadow);
+ transition:.25s;
+}
+
+.stat-card:hover{
+ transform:translateY(-4px);
+ border-color:#795cff77;
+}
+
+.stat-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.stat-icon{
+ width:43px;
+ height:43px;
+ border-radius:13px;
+ display:grid;
+ place-items:center;
+ font-size:20px;
+}
+
+.stat-name{
+ font-size:12px;
+ color:var(--muted);
+}
+
+.stat-value{
+ font-size:22px;
+ font-weight:800;
+ margin:16px 0 7px;
+ overflow-wrap:anywhere;
+}
+
+.stat-note{
+ color:var(--muted);
+ font-size:10px;
+}
+
+.purple{background:#8466ff22;color:#a38cff}
+.blue{background:#19c6d922;color:#38d9e8}
+.green{background:#19c99522;color:#31dbaa}
+.orange{background:#ffb45422;color:#ffc47b}
+
+.grid-2{
+ display:grid;
+ grid-template-columns:1.5fr 1fr;
+ gap:15px;
+}
+
+.panel{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:20px;
+ min-width:0;
+}
+
+.panel h3{
+ margin:0 0 17px;
+ font-size:14px;
+}
+
+.chart{
+ height:250px;
+ width:100%;
+}
+
+canvas{
+ width:100%;
+ height:100%;
+}
+
+.quick-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+}
+
+.quick-btn{
+ background:var(--card);
+ border:1px solid var(--border);
+ color:var(--text);
+ border-radius:14px;
+ padding:17px 8px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:9px;
+ font-size:12px;
+ transition:.2s;
+}
+
+.quick-btn:hover{
+ border-color:var(--primary);
+ transform:translateY(-3px);
+}
+
+.quick-btn span{font-size:25px}
+
+.toolbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-bottom:15px;
+}
+
+.toolbar input{
+ flex:1;
+ min-width:160px;
+}
+
+input,select,textarea{
+ background:#0d1526;
+ color:var(--text);
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:11px 12px;
+ outline:none;
+ width:100%;
+}
+
+input:focus,select:focus,textarea:focus{
+ border-color:var(--primary);
+}
+
+.primary-btn{
+ background:linear-gradient(120deg,#7659ed,#4e8cf0);
+ color:white;
+ border:0;
+ border-radius:10px;
+ padding:11px 17px;
+ font-weight:600;
+}
+
+.secondary-btn{
+ background:var(--card);
+ color:var(--text);
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:10px 14px;
+}
+
+.danger-btn{
+ background:#ff637d20;
+ color:#ff8194;
+ border:1px solid #ff637d55;
+ border-radius:8px;
+ padding:7px 10px;
+}
+
+.edit-btn{
+ background:#8466ff20;
+ color:#ad9aff;
+ border:1px solid #8466ff55;
+ border-radius:8px;
+ padding:7px 10px;
+}
+
+.table-wrap{
+ overflow-x:auto;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ min-width:570px;
+}
+
+th,td{
+ text-align:right;
+ padding:13px 10px;
+ border-bottom:1px solid var(--border);
+ font-size:12px;
+}
+
+th{
+ color:var(--muted);
+ font-weight:500;
+}
+
+td{color:var(--text)}
+
+.empty{
+ text-align:center;
+ padding:35px;
+ color:var(--muted);
+}
+
+.badge{
+ padding:5px 9px;
+ border-radius:20px;
+ font-size:10px;
+ background:#19c99522;
+ color:#38dbaa;
+}
+
+.page{display:none}
+.page.active{display:block}
+
+.form-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:14px;
+}
+
+.form-group label{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ margin-bottom:7px;
+}
+
+.form-actions{
+ display:flex;
+ gap:10px;
+ margin-top:20px;
+ flex-wrap:wrap;
+}
+
+.modal{
+ position:fixed;
+ inset:0;
+ background:#0009;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ z-index:100;
+ padding:15px;
+}
+
+.modal.open{display:flex}
+
+.modal-box{
+ background:#121c30;
+ border:1px solid var(--border);
+ border-radius:18px;
+ padding:23px;
+ width:100%;
+ max-width:560px;
+ max-height:90vh;
+ overflow-y:auto;
+}
+
+.modal-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:20px;
+}
+
+.modal-head h3{margin:0}
+
+/* Custom delete confirmation */
+.delete-confirm-overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(3,8,20,.76);backdrop-filter:blur(7px);z-index:300}
+.delete-confirm-overlay.open{display:flex}
+.delete-confirm-card{width:100%;max-width:390px;background:linear-gradient(155deg,#1b2942,#111a2c);border:1px solid #ff718044;border-radius:22px;padding:26px 23px 21px;text-align:center;box-shadow:0 24px 80px #0009;animation:deleteConfirmIn .18s ease-out}
+.delete-confirm-icon{width:58px;height:58px;margin:0 auto 15px;border-radius:18px;display:grid;place-items:center;background:#ff637d1c;border:1px solid #ff637d44;color:#ff8194;font-size:27px}
+.delete-confirm-card h3{margin:0 0 9px;font-size:17px;color:var(--text)}
+.delete-confirm-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.9}
+.delete-confirm-actions{display:flex;gap:10px;margin-top:23px}
+.delete-confirm-actions button{flex:1;padding:11px 14px;border-radius:11px;font-weight:700;cursor:pointer}
+.delete-confirm-no{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.delete-confirm-yes{background:linear-gradient(120deg,#ef536d,#d93656);color:#fff;border:0;box-shadow:0 7px 18px #d9365633}
+.delete-confirm-yes.post-confirm-yes{background:linear-gradient(120deg,#2878ed,#1558c0);box-shadow:0 7px 18px #2878ed33}
+@keyframes deleteConfirmIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+body.light .delete-confirm-card{background:linear-gradient(155deg,#fff,#f5f7fc);border-color:#e6dce0}
+
+.toast{
+ position:fixed;
+ bottom:25px;
+ left:25px;
+ background:#1b2b45;
+ color:white;
+ padding:13px 20px;
+ border-radius:11px;
+ z-index:200;
+ box-shadow:var(--shadow);
+ display:none;
+}
+
+.toast.show{display:block}
+
+body.light{
+ --bg:#f1f4fb;
+ --panel:#fff;
+ --card:#f7f9fd;
+ --border:#e0e6f0;
+ --text:#18243b;
+ --muted:#718096;
+}
+
+body.light .sidebar,
+body.light .topbar{
+ background:#ffffffee;
+}
+
+body.light input,
+body.light select,
+body.light textarea{
+ background:#f7f9fd;
+ color:#18243b;
+}
+
+body.light .stat-card{
+ background:linear-gradient(145deg,#fff,#edf1fa);
+}
+
+body.light .modal-box{
+ background:white;
+}
+
+body.light .nav-btn.active{
+ color:#45328f;
+}
+
+/* LIVE CURRENCY BUBBLES — dashboard only */
+.market-section{margin-top:28px;padding:20px;border:1px solid #34446a;border-radius:24px;background:radial-gradient(circle at 8% 0%,#19c6d91c,transparent 34%),radial-gradient(circle at 95% 100%,#8466ff20,transparent 38%),linear-gradient(145deg,#151f35,#10192b);box-shadow:0 18px 48px #0003;overflow:hidden}
+.market-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:17px}
+.market-heading h3{margin:0;font-size:16px}
+.market-heading p{margin:5px 0 0;color:var(--muted);font-size:11px}
+.market-live{display:inline-flex;align-items:center;gap:7px;color:#38dbaa;font-size:10px;background:#19c99518;border:1px solid #19c99544;border-radius:30px;padding:7px 11px}
+.market-live:before{content:"";width:7px;height:7px;border-radius:50%;background:#19c995;box-shadow:0 0 0 4px #19c99522}
+.market-refresh{background:#ffffff0b;color:var(--text);border:1px solid var(--border);border-radius:11px;padding:9px 13px;font:inherit;font-size:11px}
+.market-bubbles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.market-bubble{position:relative;min-width:0;padding:17px 15px 15px;border:1px solid #ffffff16;border-radius:20px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:inset 0 1px #ffffff12,0 10px 24px #0002;overflow:hidden;transition:transform .22s,border-color .22s}
+.market-bubble:after{content:"";position:absolute;width:95px;height:95px;border-radius:50%;left:-36px;top:-43px;background:var(--bubble-glow,#8466ff);opacity:.12;filter:blur(2px);pointer-events:none}
+.market-bubble:hover{transform:translateY(-4px);border-color:#8d7aff88}
+.market-bubble-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
+.market-currency{display:flex;align-items:center;gap:9px;min-width:0}
+.market-flag{width:35px;height:35px;border-radius:12px;display:grid;place-items:center;background:#ffffff12;font-size:20px;flex:0 0 auto}
+.market-name{font-size:12px;font-weight:700;white-space:nowrap}
+.market-code{font-size:9px;color:var(--muted);letter-spacing:.8px;margin-top:2px}
+.market-change{font-size:10px;white-space:nowrap;border-radius:20px;padding:4px 7px;background:#ffffff0c;color:var(--muted)}
+.market-change.up{color:#36d9a8;background:#19c99518}.market-change.down{color:#ff8295;background:#ff637d18}
+.market-price{font-size:clamp(15px,1.45vw,21px);font-weight:800;letter-spacing:-.4px;margin:17px 0 4px;direction:ltr;text-align:right;overflow-wrap:anywhere;position:relative;z-index:1}
+.market-unit{font-size:10px;color:var(--muted);position:relative;z-index:1}
+.market-secondary{display:flex;justify-content:space-between;gap:5px;margin-top:12px;padding-top:10px;border-top:1px solid #ffffff12;color:var(--muted);font-size:9px;position:relative;z-index:1}
+.market-secondary strong{color:var(--text);font-size:10px;direction:ltr}
+.market-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:10px}
+.market-status{color:var(--muted)}.market-status.error{color:#ff8295}
+.market-source a{color:#8fbcff;text-decoration:none}.market-source a:hover{text-decoration:underline}
+
+.market-chart-panel{margin-top:18px;padding:16px;border:1px solid #ffffff18;border-radius:18px;background:#ffffff08}
+.market-chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.market-chart-head h4{margin:0;font-size:13px}.market-chart-controls{display:flex;gap:8px;flex-wrap:wrap}
+.market-chart-controls select{min-width:120px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font:inherit;font-size:11px}
+.market-chart-summary{font-size:11px;color:var(--muted);margin-bottom:8px}
+.market-chart-wrap{width:100%;overflow:hidden;min-height:190px}.market-chart-wrap svg{display:block;width:100%;height:auto;min-height:190px}
+.market-chart-message{padding:35px 10px;text-align:center;color:var(--muted);font-size:11px}
+body.light .market-chart-panel{background:#f8faff;border-color:#e0e6f0}
+@media(max-width:500px){.market-chart-panel{padding:12px}.market-chart-controls{width:100%}.market-chart-controls select{flex:1;min-width:0}}
+.market-skeleton{height:115px;border-radius:20px;background:linear-gradient(90deg,#ffffff08,#ffffff15,#ffffff08);background-size:200% 100%;animation:marketShimmer 1.4s infinite}
+@keyframes marketShimmer{to{background-position:-200% 0}}
+body.light .market-section{background:radial-gradient(circle at 8% 0%,#19c6d91c,transparent 34%),linear-gradient(145deg,#fff,#edf2fb);border-color:#dce4f1}
+body.light .market-bubble{background:linear-gradient(145deg,#ffffff,#f4f7fc);border-color:#e0e6f0;box-shadow:0 8px 22px #27395a12}
+body.light .market-bubble:after{opacity:.08}
+@media(max-width:1100px){.market-bubbles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.market-section{padding:15px;border-radius:19px}.market-bubbles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.market-bubble{padding:14px 11px;border-radius:17px}.market-price{font-size:17px}}
+@media(max-width:380px){.market-bubbles{grid-template-columns:1fr}.market-bubble{padding:15px}}
+
+.footer{
+ text-align:center;
+ color:var(--muted);
+ font-size:10px;
+ padding:30px 0 10px;
+}
+
+.mobile-menu{display:none}
+
+@media(max-width:1000px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid-2{grid-template-columns:1fr}
+}
+
+@media(max-width:700px){
+ .sidebar{
+ transform:translateX(100%);
+ width:270px;
+ box-shadow:var(--shadow);
+ }
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-right:0}
+ .mobile-menu{display:inline-block}
+ .content{padding:15px}
+ .topbar{padding:0 14px}
+ .page-title{font-size:14px}
+ .quick-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:430px){
+ .stats{gap:9px}
+ .stat-card{padding:13px}
+ .stat-value{font-size:17px}
+ .form-grid{grid-template-columns:1fr}
+ .welcome h2{font-size:18px}
+}
+
+/* ARYA FINAL CONTROL CENTER */
+.arya-final-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0}
+.arya-final-card{background:linear-gradient(145deg,var(--card),var(--panel));border:1px solid var(--border);border-radius:20px;padding:17px;box-shadow:var(--shadow)}
+.arya-final-card h4{margin:0 0 9px;font-size:14px}.arya-final-card strong{font-size:22px;display:block;margin:7px 0}.arya-final-card small{color:var(--muted)}
+.arya-notice{border:1px solid var(--border);border-radius:15px;padding:13px 15px;margin:9px 0;background:var(--card);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.arya-notice.warn{border-color:#ffb45488}.arya-notice.danger{border-color:#ff637d88}.arya-notice.ok{border-color:#19c99588}
+.arya-pill{border-radius:99px;padding:4px 10px;background:#8466ff22;color:var(--text);font-size:12px;white-space:nowrap}
+.arya-chart{display:flex;align-items:end;gap:9px;min-height:160px;padding:15px 5px 0;border-bottom:1px solid var(--border)}.arya-bar-wrap{flex:1;min-width:0;text-align:center}.arya-bar{border-radius:9px 9px 3px 3px;background:linear-gradient(180deg,var(--cyan),var(--primary));min-height:3px;width:100%}.arya-bar-wrap small{display:block;color:var(--muted);font-size:10px;margin-top:7px;overflow:hidden;text-overflow:ellipsis}
+.arya-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.arya-security-note{border-right:4px solid var(--orange);background:#ffb45412;padding:13px;border-radius:12px;line-height:1.9}
+@media print{body{background:#fff!important;color:#111!important}.sidebar,.topbar,.toast,.market-section,.arya-actions,.nav-btn{display:none!important}.main{margin:0!important;width:100%!important}.content{padding:0!important}.page{display:none!important}#page-reports{display:block!important}.panel,.stat-card,.arya-final-card{background:#fff!important;color:#111!important;box-shadow:none!important;border:1px solid #ddd!important}#page-reports .section-title{color:#111!important}}
+
+.arya-settlement-badge{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;border:1px solid var(--border)}
+.arya-settlement-paid{color:#42e0b0;background:#19c99518;border-color:#19c99555}
+.arya-settlement-partial{color:#ffc36d;background:#ffb45418;border-color:#ffb45455}
+.arya-settlement-unpaid{color:#ff8295;background:#ff637d18;border-color:#ff637d55}
+.arya-settlement-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.arya-settlement-summary>div{min-width:0;padding:13px;border:1px solid var(--border);border-radius:15px;background:var(--card)}
+.arya-settlement-summary small{display:block;color:var(--muted);margin-bottom:6px}
+.arya-settlement-summary strong{display:block;overflow-wrap:anywhere;font-size:14px}
+.arya-settlement-remaining{color:var(--orange)}
+.arya-settlement-note{margin-top:14px;padding:14px;border:1px solid #ffb45455;border-radius:15px;background:#ffb45412;line-height:1.9}
+.arya-settlement-note p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.arya-settle-choice{display:grid;grid-template-columns:1fr 1.35fr;gap:10px;margin:14px 0;align-items:stretch}
+.arya-settle-choice label{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 10px;border:1px solid var(--border);border-radius:16px;background:var(--card);cursor:pointer;font-weight:800;min-width:0}
+.arya-settle-choice .partial-choice{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:9px}
+.arya-settle-choice .partial-choice-title{display:flex;align-items:center;justify-content:center;gap:8px}
+.arya-settle-choice .partial-choice input[type=number]{width:100%;min-width:0;padding:11px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;font-weight:800;text-align:center}
+.arya-settle-choice .partial-choice small{display:block;text-align:center;color:var(--muted);font-size:10px;font-weight:500}
+.arya-settle-choice label:has(input:checked) .partial-choice-title{color:var(--primary)}
+.arya-settle-choice label:has(input:checked){border-color:var(--primary);background:color-mix(in srgb,var(--primary) 13%,var(--card));box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 18%,transparent)}
+.arya-settle-choice input{accent-color:var(--primary)}
+@media(max-width:600px){.arya-settlement-summary{grid-template-columns:1fr 1fr}.arya-settlement-summary>div{padding:10px}}
+</style>
+
+<style>
+#cloudGate{position:fixed;inset:0;z-index:99999;background:#0b1020;color:#edf2ff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:Tahoma,Arial,sans-serif}
+#cloudGate .gateBox{max-width:440px;width:100%;background:#121a2d;border:1px solid #26334c;border-radius:18px;padding:26px;box-shadow:0 12px 35px #0005}
+#cloudGate h2{margin:0 0 12px;font-size:20px}
+#cloudGate p{line-height:1.9;color:#b8c5dc;font-size:14px}
+#cloudGate button{border:0;border-radius:10px;padding:12px 18px;background:#8466ff;color:white;font-size:14px;margin-top:12px;cursor:pointer}
+#cloudGate .gateSpinner{width:28px;height:28px;border:3px solid #ffffff33;border-top-color:#19c6d9;border-radius:50%;margin:0 auto 15px;animation:gateSpin .8s linear infinite}
+@keyframes gateSpin{to{transform:rotate(360deg)}}
+</style>
+
+<style id="arya-premium-bubble-redesign">
+/* Arya premium interface refresh: presentation-only styles; business logic untouched. */
+:root{--arya-radius-xl:26px;--arya-radius-lg:21px;--arya-radius-md:16px;--arya-glass:rgba(255,255,255,.045)}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(132,102,255,.10),transparent 34%),radial-gradient(ellipse at 92% 18%,rgba(25,198,217,.07),transparent 30%),var(--bg);letter-spacing:0}
+.sidebar{background:linear-gradient(180deg,#121d33 0%,#0d1526 100%);border-left-color:#34415d;box-shadow:-12px 0 40px #0002}
+.logo{padding:12px 9px 23px}.logo-icon{border-radius:18px;box-shadow:0 9px 28px #795cff55, inset 0 1px #ffffff55}
+.menu-label{padding:16px 13px 9px;letter-spacing:.4px}
+.nav-btn{position:relative;border:1px solid transparent;border-radius:17px;padding:12px 13px;margin:0 0 7px;min-height:46px;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.nav-btn:hover{background:linear-gradient(100deg,#ffffff10,#ffffff05);border-color:#ffffff12;transform:translateX(-2px);color:#fff}
+.nav-btn.active{background:linear-gradient(105deg,#8064f033,#19c6d91b);border:1px solid #917cff55;border-right:3px solid var(--primary);box-shadow:0 7px 22px #0002,inset 0 1px #ffffff12;color:#fff}
+.nav-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:11px;background:#ffffff0b}
+.topbar{background:rgba(15,23,41,.86);border-bottom-color:#ffffff12;box-shadow:0 8px 30px #0001}
+.content{padding:clamp(15px,2.1vw,30px)}
+.welcome{border:1px solid #ffffff22;border-radius:var(--arya-radius-xl);padding:clamp(22px,3vw,34px);box-shadow:0 18px 45px #0003,inset 0 1px #ffffff24;background:radial-gradient(circle at 12% 100%,#19c6d92c,transparent 38%),radial-gradient(circle at 92% 0%,#ffffff25,transparent 35%),linear-gradient(115deg,#4933a8,#126c83)}
+.welcome:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff18;border-radius:50%;left:-55px;bottom:-125px;box-shadow:0 0 0 22px #ffffff08,0 0 0 45px #ffffff05;pointer-events:none}
+.welcome-badge{border:1px solid #ffffff2b;border-radius:999px;backdrop-filter:blur(8px)}
+.section-title{margin-top:30px}.section-title h3{font-size:15px;letter-spacing:-.15px}
+.stats{gap:16px}.stat-card{position:relative;border-radius:var(--arya-radius-lg);padding:20px;background:linear-gradient(145deg,#1b2943,#121c30);border-color:#ffffff12;box-shadow:0 12px 32px #0002,inset 0 1px #ffffff0c;overflow:hidden}
+.stat-card:after{content:"";position:absolute;width:115px;height:115px;left:-45px;top:-55px;border-radius:50%;background:var(--primary);opacity:.055;pointer-events:none}
+.stat-card:hover{transform:translateY(-5px);border-color:#927cff77;box-shadow:0 18px 38px #0003}
+.stat-icon{width:47px;height:47px;border-radius:16px;box-shadow:inset 0 1px #ffffff20}
+.stat-value{font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.panel{border-radius:var(--arya-radius-lg);border-color:#ffffff12;background:linear-gradient(145deg,rgba(25,37,60,.96),rgba(17,26,44,.98));box-shadow:0 12px 32px #0002,inset 0 1px #ffffff09;padding:21px}
+.quick-grid{gap:13px}.quick-btn{position:relative;min-height:104px;border-radius:20px;padding:18px 10px;background:linear-gradient(145deg,#1b2943,#121c30);border-color:#ffffff13;box-shadow:0 8px 22px #0002,inset 0 1px #ffffff0c;overflow:hidden}
+.quick-btn:after{content:"";position:absolute;width:76px;height:76px;left:-28px;top:-35px;border-radius:50%;background:var(--cyan);opacity:.08;pointer-events:none}
+.quick-btn:hover{transform:translateY(-4px);border-color:#8c78ff88;box-shadow:0 14px 28px #0003}
+.quick-btn span{width:43px;height:43px;display:grid;place-items:center;border-radius:15px;background:#ffffff0d;font-size:23px}
+.icon-btn,.market-refresh,.primary-btn,.secondary-btn,.danger-btn,.edit-btn{border-radius:999px;transition:transform .18s,filter .18s,box-shadow .18s}
+.icon-btn{padding:9px 15px;border-color:#ffffff18;box-shadow:0 5px 15px #0001}
+.primary-btn{padding:11px 20px;box-shadow:0 7px 18px #7659ed33}.primary-btn:hover,.secondary-btn:hover,.icon-btn:hover,.market-refresh:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.secondary-btn{padding:10px 17px}.danger-btn,.edit-btn{border-radius:999px}
+input,select,textarea{border-radius:14px;border-color:#ffffff18;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:#907aff;box-shadow:0 0 0 3px #8466ff20}
+.table-wrap{border:1px solid #ffffff10;border-radius:18px;background:#ffffff03;padding:4px}
+table{border-collapse:separate;border-spacing:0 5px}
+th,td{border-bottom:0;padding:13px 12px}th{font-size:10px;letter-spacing:.2px}tbody tr{background:#ffffff04;transition:background .18s}tbody tr:hover{background:#8466ff12}tbody td:first-child{border-radius:0 12px 12px 0}tbody td:last-child{border-radius:12px 0 0 12px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border:1px solid #19c99530;border-radius:999px}
+.modal-box{border-radius:25px;border-color:#ffffff20;box-shadow:0 25px 80px #0007;background:linear-gradient(150deg,#1a2842,#111a2c)}
+.toast{border:1px solid #ffffff1c;border-radius:999px;padding:13px 20px;backdrop-filter:blur(12px);box-shadow:0 12px 35px #0005}
+.market-section{border-radius:28px;padding:22px;box-shadow:0 20px 55px #0003,inset 0 1px #ffffff13}
+.market-bubble{border-radius:23px;padding:18px 16px 16px;box-shadow:0 10px 28px #0002,inset 0 1px #ffffff18}
+.market-flag{border-radius:15px}.market-chart-panel{border-radius:22px}
+body.light{background:radial-gradient(ellipse at 12% 0%,rgba(132,102,255,.08),transparent 34%),radial-gradient(ellipse at 92% 18%,rgba(25,198,217,.06),transparent 30%),var(--bg)}
+body.light .sidebar{background:linear-gradient(180deg,#fff,#f2f5fc);box-shadow:-10px 0 35px #25385a12}
+body.light .topbar{background:#ffffffdf;box-shadow:0 8px 25px #25385a0c}
+body.light .nav-btn{color:#52617b}body.light .nav-btn:hover{background:#eef1fb;color:#263552}body.light .nav-btn.active{background:linear-gradient(100deg,#8466ff18,#19c6d914);border-color:#8466ff35;color:#45328f}
+body.light .stat-card,body.light .panel,body.light .quick-btn{background:linear-gradient(145deg,#fff,#f4f7fd);border-color:#e1e7f1;box-shadow:0 10px 28px #26395a0c}
+body.light .table-wrap{background:#fff;border-color:#e4e9f2}body.light tbody tr{background:#f8faff}body.light tbody tr:hover{background:#f0edff}
+body.light .modal-box{background:linear-gradient(150deg,#fff,#f4f7fc)}
+@media(max-width:700px){.sidebar{border-radius:0 0 0 25px}.content{padding:15px}.welcome{border-radius:22px}.stat-card{border-radius:19px}.quick-btn{min-height:96px}.market-section{border-radius:22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+
+
+<style id="arya-compact-topbar-controls">
+/* Compact only the three requested top-bar controls. */
+.topbar .top-right{gap:7px;align-items:center}
+.topbar #aryaNotificationButton,
+.topbar #refreshCloudButton,
+.topbar .top-right > button[onclick="toggleLanguage()"]{
+  min-height:34px!important;
+  padding:6px 10px!important;
+  font-size:11px!important;
+  line-height:1.2!important;
+  border-radius:999px!important;
+  white-space:nowrap;
+}
+.topbar #aryaNotificationButton{min-width:38px;padding:6px 9px!important}
+.topbar #aryaNotificationCount{font-size:10px;vertical-align:middle}
+@media(max-width:700px){
+ .topbar .top-right{gap:5px}
+ .topbar #aryaNotificationButton,
+ .topbar #refreshCloudButton,
+ .topbar .top-right > button[onclick="toggleLanguage()"]{
+   min-height:31px!important;padding:5px 7px!important;font-size:10px!important;
+ }
+}
+</style>
+
+
+<style id="arya-bubble-controls-complete">
+/* Consistent rounded, tactile controls across every dashboard section and modal. */
+button,.primary-btn,.secondary-btn,.danger-btn,.nav-btn,.quick-btn,.tab-btn,.action-btn,.form-actions button,.modal button,.modal-box button{border-radius:999px!important;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+button:not(:disabled):active,.primary-btn:not(:disabled):active,.secondary-btn:not(:disabled):active{transform:scale(.975)}
+input:not([type=checkbox]):not([type=radio]),select,textarea{border-radius:16px!important}
+input[type=checkbox],input[type=radio]{accent-color:var(--primary);}
+.stat-card,.panel,.quick-btn,.modal-box,.delete-confirm-card,.arya-settlement-summary>div,.arya-settlement-note,.arya-settle-choice label{border-radius:24px!important}
+.arya-settle-choice label{box-shadow:0 8px 22px #00000012,inset 0 1px #ffffff12}
+.arya-settle-choice .partial-choice input[type=number]{border-radius:999px!important}
+#cloudGate .gateBox{border-radius:30px}
+#cloudGate button{border-radius:999px}
+@media(max-width:600px){.arya-settle-choice{grid-template-columns:1fr 1.2fr;gap:8px}.arya-settle-choice label{padding:11px 8px}}
+</style>
+
+</head>
+
+<body>
+<div id="cloudGate">
+ <div class="gateBox">
+  <div class="gateSpinner" id="gateSpinner"></div>
+  <h2 id="gateTitle">در حال اتصال به حساب کاربری</h2>
+  <p id="gateMessage">لطفاً چند لحظه صبر کنید...</p>
+  <button id="gateBack" style="display:none" onclick="window.location.href='./index.html'">بازگشت به ورود</button>
+ </div>
+</div>
+
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+
+ <div class="logo">
+  <div class="logo-icon">S</div>
+  <div>
+   <h2>ARYA ACCOUNTING</h2>
+   <small>ACCOUNTING & BUSINESS MANAGEMENT</small>
+  </div>
+ </div>
+
+ <div class="menu-label">منوی اصلی</div>
+
+ <button class="nav-btn active" data-page="dashboard">
+  <span class="nav-icon">⌂</span><span data-fa="داشبورد" data-en="Dashboard">داشبورد</span>
+ </button>
+
+ <div class="menu-label">مدیریت فروش و خرید</div>
+
+ <button class="nav-btn" data-page="sales">
+  <span class="nav-icon">🧾</span><span data-fa="فاکتور فروش" data-en="Sales">فاکتور فروش</span>
+ </button>
+
+ <button class="nav-btn" data-page="purchases">
+  <span class="nav-icon">🛒</span><span data-fa="فاکتور خرید" data-en="Purchases">فاکتور خرید</span>
+ </button>
+
+ <div class="menu-label">مدیریت اشخاص</div>
+
+ <button class="nav-btn" data-page="customers">
+  <span class="nav-icon">👥</span><span data-fa="مشتریان" data-en="Customers">مشتریان</span>
+ </button>
+
+ <button class="nav-btn" data-page="suppliers">
+  <span class="nav-icon">🏢</span><span data-fa="تأمین‌کنندگان" data-en="Suppliers">تأمین‌کنندگان</span>
+ </button>
+
+ <div class="menu-label">انبار و کالا</div>
+
+ <button class="nav-btn" data-page="products">
+  <span class="nav-icon">📦</span><span data-fa="مدیریت کالاها" data-en="Products">مدیریت کالاها</span>
+ </button>
+
+ <button class="nav-btn" data-page="inventory">
+  <span class="nav-icon">🏬</span><span data-fa="مدیریت انبار" data-en="Inventory">مدیریت انبار</span>
+ </button>
+
+ <div class="menu-label">مدیریت مالی</div>
+
+ <button class="nav-btn" data-page="finance">
+  <span class="nav-icon">💰</span><span data-fa="صندوق و بانک" data-en="Finance">صندوق و بانک</span>
+ </button>
+
+ <button class="nav-btn" data-page="currencies">
+  <span class="nav-icon">💱</span><span data-fa="مدیریت ارزها" data-en="Currencies">مدیریت ارزها</span>
+ </button>
+
+ <button class="nav-btn" data-page="reports">
+  <span class="nav-icon">📊</span><span data-fa="گزارش‌ها" data-en="Reports">گزارش‌ها</span>
+ </button>
+
+ <button class="nav-btn" data-page="journals">
+  <span class="nav-icon">📚</span><span data-fa="اسناد حسابداری" data-en="Journal Entries">اسناد حسابداری</span>
+ </button>
+
+ <button class="nav-btn" data-page="notifications"><span class="nav-icon">🔔</span><span>مرکز اعلان‌ها</span></button>
+ <button class="nav-btn" data-page="activity"><span class="nav-icon">🕘</span><span>تاریخچه فعالیت‌ها</span></button>
+ <button class="nav-btn" data-page="security"><span class="nav-icon">🔐</span><span>دسترسی و امنیت</span></button>
+ <div class="menu-label">سیستم</div>
+
+ <button class="nav-btn" data-page="settings">
+  <span class="nav-icon">⚙️</span><span data-fa="تنظیمات" data-en="Settings">تنظیمات</span>
+ </button>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+
+ <div class="top-left">
+  <button class="icon-btn mobile-menu" onclick="toggleMenu()">☰</button>
+  <div class="page-title" id="pageTitle">داشبورد مدیریت</div>
+ </div>
+
+ <div class="top-right">
+  <button class="icon-btn" id="aryaNotificationButton" onclick="showPage('notifications')">🔔 <span id="aryaNotificationCount">0</span></button>
+  <button class="icon-btn" id="refreshCloudButton" onclick="refreshCloudData()">⟳ بروزرسانی اطلاعات</button>
+  <button class="icon-btn" onclick="toggleLanguage()">🌐 FA / EN</button>
+  <button class="icon-btn" onclick="toggleTheme()">◐</button>
+ </div>
+
+</header>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="page-dashboard">
+
+ <div class="welcome">
+  <h2 id="welcomeTitle">به سیستم حسابداری آریا خوش آمدید</h2>
+  <p id="welcomeDescription">تمام کسب‌وکار خود را از یک پنل هوشمند مدیریت کنید.</p>
+  <span class="welcome-badge" id="todayDate"></span>
+ </div>
+
+ <div class="section-title">
+  <h3>نمای کلی کسب‌وکار</h3>
+  <span class="muted">آمار زنده سیستم</span>
+ </div>
+
+ <div class="stats">
+
+  <div class="stat-card">
+   <div class="stat-top">
+    <span class="stat-name">فروش کل</span>
+    <span class="stat-icon purple">💰</span>
+   </div>
+   <div class="stat-value" id="totalSales">0</div>
+   <div class="stat-note">مجموع فاکتورهای فروش</div>
+  </div>
+
+  <div class="stat-card">
+   <div class="stat-top">
+    <span class="stat-name">خرید کل</span>
+    <span class="stat-icon blue">🛒</span>
+   </div>
+   <div class="stat-value" id="totalPurchases">0</div>
+   <div class="stat-note">مجموع فاکتورهای خرید</div>
+  </div>
+
+  <div class="stat-card">
+   <div class="stat-top">
+    <span class="stat-name">مشتریان</span>
+    <span class="stat-icon green">👥</span>
+   </div>
+   <div class="stat-value" id="totalCustomers">0</div>
+   <div class="stat-note">تعداد مشتریان ثبت‌شده</div>
+  </div>
+
+  <div class="stat-card">
+   <div class="stat-top">
+    <span class="stat-name">کالاها</span>
+    <span class="stat-icon orange">📦</span>
+   </div>
+   <div class="stat-value" id="totalProducts">0</div>
+   <div class="stat-note">تعداد کالاهای ثبت‌شده</div>
+  </div>
+
+ </div>
+
+ <div class="section-title">
+  <h3>دسترسی سریع</h3>
+ </div>
+
+ <div class="quick-grid">
+  <button class="quick-btn" onclick="showPage('sales')"><span>🧾</span>فاکتور فروش</button>
+  <button class="quick-btn" onclick="showPage('purchases')"><span>🛒</span>فاکتور خرید</button>
+  <button class="quick-btn" onclick="showPage('customers')"><span>👥</span>مشتریان</button>
+  <button class="quick-btn" onclick="showPage('products')"><span>📦</span>مدیریت کالاها</button>
+ </div>
+
+ <div class="section-title">
+  <h3>آخرین فعالیت‌ها</h3>
+ </div>
+
+ <div class="panel">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>نوع فعالیت</th>
+      <th>شرح</th>
+      <th>مبلغ</th>
+      <th>تاریخ</th>
+     </tr>
+    </thead>
+    <tbody id="recentActivities"></tbody>
+   </table>
+  </div>
+ </div>
+
+ <section class="market-section" id="dashboardMarket" aria-label="نرخ ارز بازار آزاد ایران">
+  <div class="market-heading">
+   <div>
+    <h3>🌐 نبض بازار ارز ایران</h3>
+    <p>آخرین نرخ‌های منتشرشده بازار آزاد تهران</p>
+   </div>
+   <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <span class="market-live">بازار آزاد</span>
+    <button class="market-refresh" id="marketRefreshButton" type="button" onclick="refreshMarketRates(true)">↻ بروزرسانی نرخ‌ها</button>
+   </div>
+  </div>
+  <div class="market-bubbles" id="marketBubbles">
+   <div class="market-skeleton"></div><div class="market-skeleton"></div><div class="market-skeleton"></div><div class="market-skeleton"></div><div class="market-skeleton"></div>
+  </div>
+  <div class="market-meta">
+   <span id="marketStatus" class="market-status">در حال دریافت نرخ‌ها...</span>
+   <span id="marketUpdatedAt">زمان آخرین دریافت: —</span>
+   <span class="market-source">منبع: <a href="https://nerkhara.com/en/api/" target="_blank" rel="noopener noreferrer">NerkhAra</a></span>
+  </div>
+  <div class="market-chart-panel" id="marketChartPanel">
+   <div class="market-chart-head">
+    <h4>📈 نمودار روند تغییرات ارز</h4>
+    <div class="market-chart-controls">
+     <select id="marketChartCurrency" aria-label="انتخاب ارز برای نمودار" onchange="loadMarketHistory()">
+      <option value="usd">دلار آمریکا</option><option value="eur">یورو</option><option value="gbp">پوند انگلیس</option><option value="aed">درهم امارات</option><option value="try">لیر ترکیه</option><option value="iqd">دینار عراق</option>
+     </select>
+     <select id="marketChartRange" aria-label="بازه زمانی نمودار" onchange="loadMarketHistory()">
+      <option value="7">۷ روز اخیر</option><option value="30" selected>۳۰ روز اخیر</option><option value="90">۹۰ روز اخیر</option>
+     </select>
+    </div>
+   </div>
+   <div id="marketChartSummary" class="market-chart-summary">روند میانگین روزانه قیمت به تومان</div>
+   <div id="marketChart" class="market-chart-wrap"><div class="market-chart-message">در حال دریافت تاریخچه قیمت‌ها...</div></div>
+  </div>
+ </section>
+
+</section>
+
+<!-- SALES -->
+
+<section class="page" id="page-sales">
+
+ <div class="section-title">
+  <h3>مدیریت فاکتورهای فروش</h3>
+ </div>
+
+ <div class="toolbar">
+  <input id="salesSearch" placeholder="جست‌وجوی فاکتور..." oninput="renderSales()">
+  <button class="primary-btn" onclick="openInvoice('sale')">+ فاکتور جدید</button>
+ </div>
+
+ <div class="panel">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>شماره</th><th>مشتری</th><th>مبلغ کل</th><th>پرداخت‌شده</th><th>مانده</th><th>وضعیت تسویه</th><th>تاریخ</th><th>عملیات</th>
+     </tr>
+    </thead>
+    <tbody id="salesTable"></tbody>
+   </table>
+  </div>
+ </div>
+
+</section>
+
+<!-- PURCHASES -->
+
+<section class="page" id="page-purchases">
+
+ <div class="section-title"><h3>مدیریت فاکتورهای خرید</h3></div>
+
+ <div class="toolbar">
+  <input id="purchaseSearch" placeholder="جست‌وجو..." oninput="renderPurchases()">
+  <button class="primary-btn" onclick="openInvoice('purchase')">+ خرید جدید</button>
+ </div>
+
+ <div class="panel">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr><th>شماره</th><th>تأمین‌کننده</th><th>مبلغ کل</th><th>پرداخت‌شده</th><th>مانده</th><th>وضعیت تسویه</th><th>تاریخ</th><th>عملیات</th></tr>
+    </thead>
+    <tbody id="purchasesTable"></tbody>
+   </table>
+  </div>
+ </div>
+
+</section>
+
+<!-- CUSTOMERS -->
+
+<section class="page" id="page-customers">
+
+ <div class="section-title"><h3>مدیریت مشتریان</h3></div>
+
+ <div class="toolbar">
+  <input id="customerSearch" placeholder="جست‌وجوی مشتری..." oninput="renderPeople('customer')">
+  <button class="primary-btn" onclick="openPerson('customer')">+ مشتری جدید</button>
+ </div>
+
+ <div class="panel">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr><th>نام</th><th>تلفن</th><th>آدرس</th><th>عملیات</th></tr>
+    </thead>
+    <tbody id="customersTable"></tbody>
+   </table>
+  </div>
+ </div>
+
+</section>
+
+<!-- SUPPLIERS -->
+
+<section class="page" id="page-suppliers">
+
+ <div class="section-title"><h3>مدیریت تأمین‌کنندگان</h3></div>
+
+ <div class="toolbar">
+  <input id="supplierSearch" placeholder="جست‌وجوی تأمین‌کننده..." oninput="renderPeople('supplier')">
+  <button class="primary-btn" onclick="openPerson('supplier')">+ تأمین‌کننده جدید</button>
+ </div>
+
+ <div class="panel">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr><th>نام</th><th>تلفن</th><th>آدرس</th><th>عملیات</th></tr>
+    </thead>
+    <tbody id="suppliersTable"></tbody>
+   </table>
+  </div>
+ </div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="page" id="page-products">
+
+ <div class="section-title"><h3>مدیریت کالاها</h3></div>
+
+ <div class="toolbar">
+  <input id="productSearch" placeholder="جست‌وجوی کالا..." oninput="renderProducts()">
+  <button class="primary-btn" onclick="openProduct()">+ کالای جدید</button>
+ </div>
+
+ <div class="panel">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>نام کالا</th><th>کد</th><th>قیمت خرید</th><th>قیمت فروش</th><th>موجودی</th><th>عملیات</th>
+     </tr>
+    </thead>
+    <tbody id="productsTable"></tbody>
+   </table>
+  </div>
+ </div>
+
+</section>
+
+<!-- INVENTORY -->
+
+<section class="page" id="page-inventory">
+
+ <div class="section-title"><h3>مدیریت موجودی انبار</h3></div>
+
+ <div class="panel">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr><th>کالا</th><th>موجودی فعلی</th><th>حد هشدار</th><th>وضعیت</th><th>عملیات</th></tr>
+    </thead>
+    <tbody id="inventoryTable"></tbody>
+   </table>
+  </div>
+ </div>
+
+</section>
+
+<!-- FINANCE -->
+
+<section class="page" id="page-finance">
+
+ <div class="section-title">
+  <h3>مدیریت صندوق و بانک</h3>
+  <button class="primary-btn" onclick="openCashbox()">+ ایجاد صندوق / حساب بانکی</button>
+ </div>
+
+ <div class="panel" style="margin-bottom:20px">
+  <div class="section-title" style="margin:0;padding:16px 18px">
+   <h3>صندوق‌ها و حساب‌های بانکی</h3>
+   <button class="secondary-btn" onclick="loadFinanceFromSupabase().then(()=>{renderFinance();toast('اطلاعات صندوق‌ها بروزرسانی شد.')}).catch(e=>toast('خطا: '+(e.message||'نامشخص')))">↻ بروزرسانی</button>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>نام حساب</th><th>نوع</th><th>ارز</th><th>مانده فعلی</th><th>حساب کل متصل</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+    <tbody id="cashboxesTable"></tbody>
+   </table>
+  </div>
+ </div>
+
+ <div class="section-title"><h3>گردش‌های مالی</h3></div>
+ <div class="toolbar">
+  <input id="financeSearch" placeholder="جست‌وجوی گردش مالی..." oninput="renderFinance()">
+  <button class="primary-btn" onclick="openFinance()">+ تراکنش جدید</button>
+ </div>
+ <div class="panel">
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>نوع</th><th>شرح</th><th>مبلغ</th><th>تاریخ</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+    <tbody id="financeTable"></tbody>
+   </table>
+  </div>
+ </div>
+
+</section>
+
+<!-- CURRENCIES -->
+
+<section class="page" id="page-currencies">
+
+ <div class="section-title"><h3>ارزهای پایگاه داده</h3><span class="muted">این فهرست مستقیماً از جدول currencies در Supabase خوانده می‌شود.</span></div>
+
+ <div class="toolbar">
+  <button class="secondary-btn" onclick="refreshCloudData()">↻ بروزرسانی ارزها</button>
+ </div>
+
+ <div class="panel">
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr><th>نام ارز</th><th>نماد</th><th>نرخ نسبت به ارز پایه</th><th>عملیات</th></tr>
+    </thead>
+    <tbody id="currenciesTable"></tbody>
+   </table>
+  </div>
+ </div>
+
+</section>
+
+<!-- REPORTS -->
+
+<section class="page" id="page-reports">
+
+ <div class="section-title"><h3>گزارش‌های مالی</h3></div>
+
+ <div class="stats">
+  <div class="stat-card">
+   <div class="stat-name">فروش کل</div>
+   <div class="stat-value" id="reportSales">0</div>
+  </div>
+  <div class="stat-card">
+   <div class="stat-name">خرید کل</div>
+   <div class="stat-value" id="reportPurchases">0</div>
+  </div>
+  <div class="stat-card">
+   <div class="stat-name">درآمد ثبت‌شده</div>
+   <div class="stat-value" id="reportIncome">0</div>
+  </div>
+  <div class="stat-card">
+   <div class="stat-name">هزینه ثبت‌شده</div>
+   <div class="stat-value" id="reportExpense">0</div>
+  </div>
+  <div class="stat-card"><div class="stat-name">تعداد فاکتورها</div><div class="stat-value" id="reportInvoiceCount">0</div></div>
+  <div class="stat-card"><div class="stat-name">کالاهای کم‌موجود</div><div class="stat-value" id="reportLowStock">0</div></div>
+  <div class="stat-card"><div class="stat-name">ارزش موجودی به قیمت خرید</div><div class="stat-value" id="reportStockValue">0</div></div>
+ </div>
+
+ <div class="section-title"><h3>مانده فاکتورهای تسویه‌نشده</h3><button class="secondary-btn" onclick="loadAccountingReportsFromSupabase().then(renderAccountingReports)">↻ بروزرسانی گزارش</button></div>
+ <div class="panel"><div class="table-wrap"><table><thead><tr><th>نوع</th><th>شماره فاکتور</th><th>طرف حساب</th><th>تاریخ</th><th>مبلغ کل</th><th>پرداخت‌شده</th><th>مانده</th></tr></thead><tbody id="invoiceBalancesTable"></tbody></table></div><div id="accountingReportNotice" class="muted" style="padding:10px 16px"></div></div>
+
+ <div class="section-title"><h3>خلاصه حساب‌های کل</h3></div>
+ <div class="panel"><div class="table-wrap"><table><thead><tr><th>کد حساب</th><th>نام حساب</th><th>نوع</th><th>مانده بدهکار</th><th>مانده بستانکار</th></tr></thead><tbody id="ledgerSummaryTable"></tbody></table></div></div>
+
+ <div class="section-title"><h3>تحلیل روند عملکرد</h3><button class="secondary-btn" onclick="printAryaReport()">🖨 چاپ / ذخیره PDF</button></div>
+ <div class="arya-final-grid"><div class="arya-final-card"><small>فروش ثبت‌شده</small><strong id="aryaAnalyticSales">۰</strong><small>مجموع فاکتورهای فروش</small></div><div class="arya-final-card"><small>خرید ثبت‌شده</small><strong id="aryaAnalyticPurchases">۰</strong><small>مجموع فاکتورهای خرید</small></div><div class="arya-final-card"><small>تفاوت فروش و خرید</small><strong id="aryaAnalyticDifference">۰</strong><small>شاخص ساده؛ سود خالص حسابداری نیست</small></div></div>
+ <div class="panel" style="padding:16px"><h4>مقایسه فروش و خرید اخیر</h4><div id="aryaAnalyticsChart" class="arya-chart"></div><small class="muted">نمایش بر اساس ۶ فاکتور آخر؛ برای تحلیل دوره‌ای دقیق، فیلتر تاریخ و داده‌های کامل حسابداری لازم است.</small></div>
+ <div class="section-title">
+  <h3>خروجی اطلاعات</h3>
+ </div>
+
+ <div class="panel">
+  <p class="muted">گزارش‌ها از اطلاعات بارگذاری‌شده در داشبورد محاسبه می‌شوند. خروجی CSV با Excel سازگار است. PDF از مسیر چاپ مرورگر ذخیره می‌شود.</p><div class="arya-security-note">نسخه پشتیبان JSON فعلی، داده‌های موجود در حافظه محلی داشبورد را ذخیره می‌کند؛ به‌تنهایی جایگزین پشتیبان کامل پایگاه داده Supabase نیست.</div>
+  <div class="form-actions">
+   <button class="primary-btn" onclick="exportData()">دانلود نسخه پشتیبان کامل (JSON)</button>
+   <button class="secondary-btn" onclick="exportInvoicesCSV()">خروجی فاکتورها (CSV)</button>
+   <button class="secondary-btn" onclick="exportFinanceCSV()">خروجی تراکنش‌ها (CSV)</button>
+  </div>
+ </div>
+
+</section>
+
+<!-- JOURNAL ENTRIES -->
+
+<section class="page" id="page-journals">
+ <div class="section-title"><h3>اسناد حسابداری</h3><button class="secondary-btn" onclick="loadAccountingReportsFromSupabase().then(()=>{renderAccountingReports();toast('اسناد حسابداری بروزرسانی شد.')}).catch(e=>toast('خطا: '+(e.message||'نامشخص')))" >↻ بروزرسانی</button></div>
+ <div class="toolbar"><input id="journalSearch" placeholder="جست‌وجوی شماره سند یا شرح..." oninput="renderJournalEntries()"><select id="journalStatusFilter" onchange="renderJournalEntries()"><option value="all">همه وضعیت‌ها</option><option value="posted">ثبت نهایی</option><option value="draft">پیش‌نویس</option></select></div>
+ <div class="panel"><div class="table-wrap"><table><thead><tr><th>شماره سند</th><th>تاریخ</th><th>شرح</th><th>جمع بدهکار</th><th>جمع بستانکار</th><th>وضعیت</th></tr></thead><tbody id="journalEntriesTable"></tbody></table></div></div>
+ <p class="muted" style="margin-top:12px">اسناد از جدول journal_entries و ردیف‌های آن‌ها از journal_lines خوانده می‌شوند. این صفحه سوابق را فقط نمایش می‌دهد و اسناد ثبت‌شده را تغییر نمی‌دهد.</p>
+</section>
+
+<!-- ARYA FINAL CENTER -->
+<section class="page" id="page-notifications">
+ <div class="section-title"><h3>مرکز اعلان‌های هوشمند</h3><button class="secondary-btn" onclick="renderAryaNotifications()">↻ بروزرسانی</button></div>
+ <div class="arya-final-grid"><div class="arya-final-card"><small>کل اعلان‌های فعال</small><strong id="aryaNoticeTotal">۰</strong></div><div class="arya-final-card"><small>کمبود موجودی</small><strong id="aryaNoticeStock">۰</strong></div><div class="arya-final-card"><small>فاکتورهای دارای مانده</small><strong id="aryaNoticeDebt">۰</strong></div></div>
+ <div id="aryaNoticeList"></div>
+ <p class="muted">اعلان‌ها بر اساس اطلاعاتی که همین داشبورد از پایگاه داده دریافت کرده تولید می‌شوند؛ این صفحه جایگزین یادآور پیامکی یا اعلان پس‌زمینه نیست.</p>
+</section>
+
+<section class="page" id="page-activity">
+ <div class="section-title"><h3>تاریخچه فعالیت این دستگاه</h3><button class="secondary-btn" onclick="exportAryaActivity()">خروجی CSV</button></div>
+ <div class="arya-security-note">این تاریخچه در حافظه مرورگر همین دستگاه ذخیره می‌شود و گزارش امنیتیِ سمت سرور نیست. پاک شدن داده‌های مرورگر ممکن است آن را حذف کند.</div>
+ <div class="panel"><div class="table-wrap"><table><thead><tr><th>زمان</th><th>فعالیت</th><th>جزئیات</th></tr></thead><tbody id="aryaActivityTable"></tbody></table></div></div>
+</section>
+
+<section class="page" id="page-security">
+ <div class="section-title"><h3>وضعیت دسترسی و امنیت</h3></div>
+ <div class="arya-security-note">مدیریت دسترسی واقعی باید در Supabase با نقش‌های عضویت و سیاست‌های Row Level Security اجرا شود. تغییر ظاهری در HTML امنیت ایجاد نمی‌کند؛ بنابراین در این نسخه هیچ مجوزی به‌صورت محلی جعل یا تغییر داده نشده است.</div>
+ <div class="arya-final-grid"><div class="arya-final-card"><small>وضعیت ورود</small><strong id="aryaAuthStatus">در حال بررسی</strong></div><div class="arya-final-card"><small>شناسه کسب‌وکار فعال</small><strong id="aryaBusinessStatus" style="font-size:13px;direction:ltr;word-break:break-all">—</strong></div><div class="arya-final-card"><small>روش کنترل دسترسی</small><strong style="font-size:15px">Supabase RLS</strong><small>نیازمند بازبینی سیاست‌های سرور</small></div></div>
+ <p class="muted">برای فعال‌سازی نقش‌های مدیر، حسابدار و مشاهده‌گر باید ساختار جداول و سیاست‌های فعلی Supabase بررسی شود. این فایل به‌تنهایی نمی‌تواند مجوزهای امن سرور را ایجاد کند.</p>
+</section>
+
+<!-- SETTINGS -->
+
+<section class="page" id="page-settings">
+
+ <div class="section-title"><h3>تنظیمات برنامه</h3></div>
+
+ <div class="panel">
+
+  <div class="form-grid">
+
+   <div class="form-group">
+    <label>نام کسب‌وکار</label>
+    <input id="businessName" value="Sina Arya">
+   </div>
+
+   <div class="form-group">
+    <label>واحد پول پایه</label>
+    <select id="baseCurrency">
+     <option value="تومان">تومان</option>
+     <option value="ریال">ریال</option>
+     <option value="USD">USD</option>
+     <option value="EUR">EUR</option>
+    </select>
+   </div>
+
+  </div>
+
+  <div class="form-actions">
+   <button class="primary-btn" onclick="saveSettings()">ذخیره تنظیمات</button>
+   <button class="secondary-btn" onclick="exportData()">پشتیبان‌گیری</button>
+   <button class="secondary-btn" onclick="document.getElementById('importFile').click()">بازیابی اطلاعات</button>
+   <input type="file" id="importFile" accept=".json,application/json" hidden onchange="importData(event)">
+  </div>
+
+ </div>
+
+</section>
+
+<div class="footer">ARYA ACCOUNTING · BUSINESS MANAGEMENT SYSTEM</div>
+
+</div>
+</main>
+</div>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h3 id="modalTitle">فرم اطلاعات</h3>
+   <button class="secondary-btn" onclick="closeModal()">✕</button>
+  </div>
+  <div id="modalContent"></div>
+ </div>
+</div>
+
+<div class="delete-confirm-overlay" id="deleteConfirmOverlay" role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle">
+ <div class="delete-confirm-card">
+  <div class="delete-confirm-icon">⌫</div>
+  <h3 id="deleteConfirmTitle">تأیید حذف اطلاعات</h3>
+  <p>آیا از حذف این اطلاعات اطمینان دارید؟<br>این عملیات را فقط در صورت اطمینان تأیید کنید.</p>
+  <div class="delete-confirm-actions">
+   <button type="button" class="delete-confirm-no" onclick="resolveDeleteConfirm(false)">خیر، انصراف</button>
+   <button type="button" class="delete-confirm-yes" onclick="resolveDeleteConfirm(true)">بله، حذف شود</button>
+  </div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* =========================
+   DATABASE
+========================= */
+
+const DB_KEY="sina_arya_database_v1"; // existing local cache key retained for compatibility
+
+/* =========================
+   SUPABASE CONNECTION
+========================= */
+const SUPABASE_URL = 'https://dtgyhvxlpyhhawqoxuqg.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_L1WPR-lypTOtz8-PRTSqNw__A1RaJ-i';
+let supabaseClient = null;
+
+function loadSupabaseLibrary(){
+ if(window.supabase && typeof window.supabase.createClient==='function') return Promise.resolve(true);
+ const sources=[
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
+  'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js'
+ ];
+ return new Promise((resolve,reject)=>{
+  let index=0;
+  const tryNext=()=>{
+   if(window.supabase && typeof window.supabase.createClient==='function'){resolve(true);return;}
+   if(index>=sources.length){reject(new Error('کتابخانه اتصال Supabase بارگذاری نشد. اینترنت یا دسترسی به CDN را بررسی کنید و صفحه را دوباره باز کنید.'));return;}
+   const script=document.createElement('script');
+   script.src=sources[index++];script.async=true;
+   const timer=setTimeout(()=>{script.remove();tryNext();},12000);
+   script.onload=()=>{clearTimeout(timer);if(window.supabase&&typeof window.supabase.createClient==='function')resolve(true);else tryNext();};
+   script.onerror=()=>{clearTimeout(timer);script.remove();tryNext();};
+   document.head.appendChild(script);
+  };
+  tryNext();
+ });
+}
+
+function withConnectionTimeout(promise,ms,label){
+ let timer;
+ return Promise.race([Promise.resolve(promise),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label+' بیش از '+Math.round(ms/1000)+' ثانیه طول کشید. اتصال اینترنت، Supabase و سیاست‌های دسترسی را بررسی کنید.')),ms);})]).finally(()=>clearTimeout(timer));
+}
+
+function gateProgress(message){
+ const gate=document.getElementById('cloudGate');
+ document.getElementById('gateTitle').textContent='در حال اتصال به حساب کاربری';
+ document.getElementById('gateMessage').textContent=message;
+ document.getElementById('gateSpinner').style.display='block';
+ document.getElementById('gateBack').style.display='none';
+ gate.style.display='flex';
+}
+let activeBusinessId = null;
+let activeBusiness = null;
+let activeUser = null;
+let cloudCurrencies = [];
+let accountingReports = {invoiceBalances:[], journalEntries:[], journalLines:[], ledgerAccounts:[]};
+let accountingReportErrors = [];
+
+async function loadCurrenciesFromSupabase(){
+ const result=await supabaseClient.from('currencies')
+  .select('id,code,name_fa,name_en,symbol,created_at')
+  .order('created_at',{ascending:true});
+ if(result.error) throw result.error;
+ cloudCurrencies=result.data||[];
+ db.currencies=cloudCurrencies.map(x=>({id:x.id,code:x.code,name:x.name_fa||x.name_en||x.code,symbol:x.symbol||x.code,rate:1}));
+}
+
+function gateMessage(title,message,showBack){
+ const gate=document.getElementById('cloudGate');
+ document.getElementById('gateTitle').textContent=title;
+ document.getElementById('gateMessage').textContent=message;
+ document.getElementById('gateSpinner').style.display='none';
+ document.getElementById('gateBack').style.display=showBack?'inline-block':'none';
+ gate.style.display='flex';
+ document.getElementById('gateMessage').style.whiteSpace='pre-line';
+}
+
+async function connectAccountAndBusiness(){
+ try{
+  gateProgress('در حال بررسی نشست ورود...');
+  const sessionResult=await withConnectionTimeout(supabaseClient.auth.getSession(),15000,'دریافت نشست ورود');
+  if(sessionResult.error) throw sessionResult.error;
+  let session=sessionResult.data && sessionResult.data.session;
+  if(!session || !session.access_token){
+   gateMessage('نشست ورود پیدا نشد','نشست ذخیره‌شده‌ای برای این حساب وجود ندارد. از صفحه ورود دوباره وارد شوید.',true);
+   return false;
+  }
+
+  // Do not force-refresh every valid session; Supabase auto-refresh is enabled.
+  // Verify the current access token first, and refresh only if verification fails.
+  gateProgress('در حال تأیید هویت کاربر...');
+  let verified=await withConnectionTimeout(supabaseClient.auth.getUser(session.access_token),15000,'تأیید هویت کاربر');
+  if(verified.error){
+   const refreshed=await withConnectionTimeout(supabaseClient.auth.refreshSession(),15000,'تازه‌سازی نشست ورود');
+   if(refreshed.error) throw new Error('نشست ورود معتبر نیست. لطفاً دوباره وارد شوید. جزئیات: '+refreshed.error.message);
+   session=refreshed.data && refreshed.data.session;
+   if(!session || !session.access_token) throw new Error('نشست ورود منقضی شده است؛ لطفاً دوباره وارد شوید.');
+   verified=await withConnectionTimeout(supabaseClient.auth.getUser(session.access_token),15000,'تأیید هویت پس از تازه‌سازی');
+  }
+  if(verified.error) throw verified.error;
+  activeUser=verified.data && verified.data.user;
+  if(!activeUser || !activeUser.id) throw new Error('کاربر واردشده توسط Supabase تأیید نشد. لطفاً دوباره وارد شوید.');
+
+  // First find a business membership belonging to this signed-in user.
+  gateProgress('هویت تأیید شد؛ در حال دریافت کسب‌وکار شما...');
+  const memberResult=await withConnectionTimeout(supabaseClient
+   .from('business_members')
+   .select('business_id, role, created_at')
+   .eq('user_id',activeUser.id)
+   .order('created_at',{ascending:true})
+   .limit(1),20000,'دریافت عضویت کسب‌وکار');
+  if(memberResult.error) throw memberResult.error;
+
+  if(memberResult.data && memberResult.data.length){
+   activeBusinessId=memberResult.data[0].business_id;
+   const businessResult=await withConnectionTimeout(supabaseClient
+    .from('businesses')
+    .select('id,business_name,owner_user_id,business_type,created_at')
+    .eq('id',activeBusinessId)
+    .single(),20000,'دریافت اطلاعات کسب‌وکار');
+   if(businessResult.error) throw businessResult.error;
+   activeBusiness=businessResult.data;
+  }else{
+   // A business is created only after a valid authenticated session exists.
+   const metadata=activeUser.user_metadata||{};
+   const businessName=String(
+    metadata.business_name || metadata.businessName || db.settings.businessName || 'کسب‌وکار من'
+   ).trim();
+   // Use a narrowly-scoped SECURITY DEFINER RPC that independently checks auth.uid().
+   // This avoids relying on the dashboard's direct INSERT policy while keeping ownership enforced.
+   gateProgress('برای این حساب کسب‌وکاری پیدا نشد؛ در حال ایجاد فضای کاری...');
+   const createResult=await withConnectionTimeout(supabaseClient.rpc('create_my_business',{p_business_name:businessName}),25000,'ایجاد کسب‌وکار');
+   if(createResult.error) throw createResult.error;
+   const createdBusiness=createResult.data;
+   if(!createdBusiness || !createdBusiness.id) throw new Error('ساخت کسب‌وکار انجام شد اما شناسه آن از Supabase دریافت نشد.');
+   activeBusiness={
+    id:createdBusiness.id,
+    business_name:createdBusiness.business_name,
+    owner_user_id:createdBusiness.owner_user_id,
+    business_type:createdBusiness.business_type || null,
+    created_at:createdBusiness.created_at
+   };
+   activeBusinessId=activeBusiness.id;
+   // The existing business_owner_trigger adds the owner membership.
+  }
+
+  if(!activeBusinessId) throw new Error('Business context could not be established.');
+  db.settings.businessName=activeBusiness.business_name || db.settings.businessName;
+  gateProgress('در حال بارگذاری مشتریان و تأمین‌کنندگان...');
+  await withConnectionTimeout(loadPeopleFromSupabase(),20000,'بارگذاری اشخاص');
+  gateProgress('در حال بارگذاری کالاها و موجودی انبار...');
+  await withConnectionTimeout(loadProductsFromSupabase(),20000,'بارگذاری کالاها');
+  // Load the currency catalogue and active cashboxes before invoices: invoices.currency_id
+  // is NOT NULL and must reference a real UUID from public.currencies.
+  gateProgress('در حال دریافت واحدهای پولی...');
+  await withConnectionTimeout(loadCurrenciesFromSupabase(),20000,'بارگذاری واحدهای پولی');
+  gateProgress('در حال دریافت صندوق‌ها و اطلاعات مالی...');
+  await withConnectionTimeout(loadFinanceFromSupabase(),25000,'بارگذاری اطلاعات مالی');
+  gateProgress('در حال دریافت فاکتورها...');
+  await withConnectionTimeout(loadInvoicesFromSupabase(),25000,'بارگذاری فاکتورها');
+  gateProgress('در حال آماده‌سازی گزارش‌های حسابداری...');
+  await withConnectionTimeout(loadAccountingReportsFromSupabase(),25000,'بارگذاری گزارش‌های حسابداری');
+  localStorage.setItem(DB_KEY,JSON.stringify(db));
+  window.activeBusinessId=activeBusinessId;
+  window.activeBusiness=activeBusiness;
+  window.activeUser=activeUser;
+  document.getElementById('cloudGate').style.display='none';
+  return true;
+ }catch(error){
+  console.error('Arya Accounting connection error:',error);
+  let detail=String(error.message||error);
+  if(detail.toLowerCase().includes('row-level security')){
+   detail='Supabase درخواست ساخت کسب‌وکار را با نشست فعلی تأیید نکرد. نشست کاربر پیش از ثبت، تازه‌سازی و با Auth تأیید شده است. جزئیات اصلی: '+detail;
+  }
+  gateMessage('اتصال کامل نشد',detail+'\n\nلطفاً متن خطا را برای بررسی ارسال کنید.',true);
+  return false;
+ }
+}
+
+
+/* =========================
+   CLOUD PEOPLE DATA
+========================= */
+async function loadPeopleFromSupabase(){
+ if(!activeBusinessId) throw new Error('شناسه کسب‌وکار برای دریافت اطلاعات موجود نیست.');
+ const [customersResult,suppliersResult]=await Promise.all([
+  supabaseClient.from('customers').select('id,full_name,phone,address,notes,created_at').eq('business_id',activeBusinessId).order('created_at',{ascending:false}),
+  supabaseClient.from('suppliers').select('id,supplier_name,phone,email,address,tax_number,notes,is_active,created_by,created_at').eq('business_id',activeBusinessId).eq('is_active',true).order('created_at',{ascending:false})
+ ]);
+ if(customersResult.error) throw customersResult.error;
+ if(suppliersResult.error) throw suppliersResult.error;
+
+ // Preserve local-only records separately; never copy them to another cloud business automatically.
+ const localPeopleBackupKey='arya_local_people_backup_v1';
+ if(!localStorage.getItem(localPeopleBackupKey) && ((db.customers||[]).length||(db.suppliers||[]).length)){
+  localStorage.setItem(localPeopleBackupKey,JSON.stringify({customers:db.customers||[],suppliers:db.suppliers||[],saved_at:new Date().toISOString()}));
+ }
+ db.customers=(customersResult.data||[]).map(x=>({id:x.id,name:x.full_name,phone:x.phone||'',address:x.address||'',note:x.notes||''}));
+ db.suppliers=(suppliersResult.data||[]).map(x=>({id:x.id,name:x.supplier_name,phone:x.phone||'',email:x.email||'',address:x.address||'',tax_number:x.tax_number||'',note:x.notes||'',is_active:x.is_active}));
+}
+
+
+/* =========================
+   CLOUD PRODUCTS DATA
+========================= */
+async function loadProductsFromSupabase(){
+ if(!activeBusinessId) throw new Error('شناسه کسب‌وکار برای دریافت کالاها موجود نیست.');
+ const result=await supabaseClient
+  .from('products')
+  .select('id,business_id,name,code,buy_price,sell_price,stock,min_stock,created_by,created_at')
+  .eq('business_id',activeBusinessId)
+  .order('created_at',{ascending:false});
+ if(result.error) throw result.error;
+ db.products=(result.data||[]).map(x=>({
+  id:String(x.id),
+  name:x.name||'',
+  code:x.code||'',
+  buy:Number(x.buy_price||0),
+  sell:Number(x.sell_price||0),
+  stock:Number(x.stock||0),
+  minStock:Number(x.min_stock??5),
+  created_by:x.created_by||null,
+  created_at:x.created_at||null
+ }));
+}
+
+
+/* CLOUD INVOICES */
+async function loadInvoicesFromSupabase(){
+ if(!activeBusinessId) throw new Error('شناسه کسب‌وکار برای دریافت فاکتورها موجود نیست.');
+ const [ir,itemsResult]=await Promise.all([
+  supabaseClient.from('invoices').select('id,business_id,invoice_number,invoice_type,customer_id,supplier_id,invoice_date,total_amount,status,description,currency_id,created_at').eq('business_id',activeBusinessId).order('created_at',{ascending:false}),
+  supabaseClient.from('invoice_items').select('id,business_id,invoice_id,item_name,description,quantity,unit_name,unit_price,line_total').eq('business_id',activeBusinessId)
+ ]);
+ if(ir.error)throw ir.error;
+ if(itemsResult.error)throw itemsResult.error;
+ const byInvoice=new Map();
+ (itemsResult.data||[]).forEach(x=>{const k=String(x.invoice_id);if(!byInvoice.has(k))byInvoice.set(k,[]);byInvoice.get(k).push(x);});
+ if(!localStorage.getItem('arya_local_sales_backup_v1')&&db.sales.length) localStorage.setItem('arya_local_sales_backup_v1',JSON.stringify({items:db.sales,saved_at:new Date().toISOString()}));
+ if(!localStorage.getItem('arya_local_purchases_backup_v1')&&db.purchases.length) localStorage.setItem('arya_local_purchases_backup_v1',JSON.stringify({items:db.purchases,saved_at:new Date().toISOString()}));
+ const sales=[],purchases=[];
+ (ir.data||[]).forEach(row=>{
+  if(String(row.status||'').toLowerCase()==='cancelled')return;
+  const kind=String(row.invoice_type||'').toLowerCase();
+  const sale=['sale','sales','فروش'].includes(kind), purchase=['purchase','purchases','خرید'].includes(kind);
+  if(!sale&&!purchase)return;
+  const its=byInvoice.get(String(row.id))||[],it=its[0]||{};
+  const people=sale?db.customers:db.suppliers;
+  const personId=sale?row.customer_id:row.supplier_id;
+  const person=people.find(p=>String(p.id)===String(personId));
+  const productIdMatch=/^product_id:(.+)$/.exec(String(it.description||''));
+  const nameMatches=db.products.filter(p=>String(p.name||'').trim()===String(it.item_name||'').trim());
+  const product=productIdMatch
+   ?db.products.find(p=>String(p.id)===String(productIdMatch[1]))
+   :(nameMatches.length===1?nameMatches[0]:null);
+  (sale?sales:purchases).push({
+   id:String(row.id),number:row.invoice_number||String(row.id),currencyId:row.currency_id||null,
+   personId:personId==null?'':String(personId),name:person?.name||(sale?'مشتری حذف‌شده':'تأمین‌کننده حذف‌شده'),
+   productId:product?String(product.id):'',productName:it.item_name||'',itemDescription:it.description||'',itemId:it.id==null?null:String(it.id),
+   itemCount:its.length,qty:Number(it.quantity||0),price:Number(it.unit_price||0),
+   total:Number(row.total_amount??it.line_total??0),date:row.invoice_date||'',status:row.status||'draft'
+  });
+ });
+ db.sales=sales;db.purchases=purchases;
+}
+
+
+async function loadFinanceFromSupabase(){
+ if(!activeBusinessId) throw new Error('شناسه کسب‌وکار برای دریافت اطلاعات مالی مشخص نیست.');
+ const [cashboxResult,operationResult,postedEntryResult]=await Promise.all([
+  supabaseClient.from('cashboxes')
+   .select('id,business_id,cashbox_name,currency_id,ledger_account_id,description,is_active,created_at')
+   .eq('business_id',activeBusinessId)
+   .order('created_at',{ascending:true}),
+  supabaseClient.from('financial_operations')
+   .select('id,business_id,operation_number,operation_type,from_cashbox_id,to_cashbox_id,source_amount,destination_amount,exchange_rate,operation_date,description,reference_number,journal_entry_id,status,created_by,created_at')
+   .eq('business_id',activeBusinessId)
+   .order('operation_date',{ascending:false}),
+  supabaseClient.from('journal_entries')
+   .select('id')
+   .eq('business_id',activeBusinessId)
+   .eq('status','posted')
+ ]);
+ if(cashboxResult.error) throw cashboxResult.error;
+ if(operationResult.error) throw operationResult.error;
+ if(postedEntryResult.error) throw postedEntryResult.error;
+ const postedEntryIds=(postedEntryResult.data||[]).map(x=>x.id).filter(Boolean);
+ let journalLines=[];
+ if(postedEntryIds.length){
+  const lineResult=await supabaseClient.from('journal_lines')
+   .select('journal_entry_id,ledger_account_id,debit,credit,business_id')
+   .eq('business_id',activeBusinessId)
+   .in('journal_entry_id',postedEntryIds);
+  if(lineResult.error) throw lineResult.error;
+  journalLines=lineResult.data||[];
+ }
+ const balanceByLedger={};
+ journalLines.forEach(line=>{
+  const key=String(line.ledger_account_id||'');
+  if(!key)return;
+  balanceByLedger[key]=(balanceByLedger[key]||0)+Number(line.debit||0)-Number(line.credit||0);
+ });
+ db.cashboxes=(cashboxResult.data||[]).map(box=>({
+  ...box,
+  current_balance:balanceByLedger[String(box.ledger_account_id)]||0
+ }));
+ if(!localStorage.getItem('arya_local_finance_backup_v1') && db.finance.length){
+  localStorage.setItem('arya_local_finance_backup_v1',JSON.stringify({items:db.finance,saved_at:new Date().toISOString()}));
+ }
+ db.finance=(operationResult.data||[])
+  .filter(row=>String(row.status||'').toLowerCase()!=='cancelled')
+  .map(row=>{
+   const type=String(row.operation_type||'').toLowerCase();
+   const isIncome=['receipt','income','receive','دریافت'].includes(type);
+   const isPayment=['payment','expense','پرداخت'].includes(type);
+   const cashboxId=isIncome?row.to_cashbox_id:row.from_cashbox_id;
+   return {
+    id:String(row.id),operationNumber:row.operation_number,journal_entry_id:row.journal_entry_id||null,
+    type:isIncome?'income':(isPayment?'expense':type),
+    description:row.description||'',
+    amount:Number(isIncome?(row.destination_amount??row.source_amount??0):(row.source_amount??row.destination_amount??0)),
+    date:row.operation_date?String(row.operation_date).slice(0,10):'',
+    cashboxId:cashboxId?String(cashboxId):'',
+    fromCashboxId:row.from_cashbox_id?String(row.from_cashbox_id):'',
+    toCashboxId:row.to_cashbox_id?String(row.to_cashbox_id):'',
+    exchangeRate:Number(row.exchange_rate||1),status:row.status||'draft'
+   };
+  });
+}
+
+async function loadAccountingReportsFromSupabase(){
+ if(!activeBusinessId) throw new Error('شناسه کسب‌وکار برای گزارش‌های حسابداری مشخص نیست.');
+ accountingReportErrors=[];
+ const tasks=await Promise.allSettled([
+  supabaseClient.from('invoice_balances').select('invoice_id,business_id,invoice_number,invoice_type,customer_id,supplier_id,currency_id,invoice_date,total_amount,paid_amount,remaining_amount,invoice_status').eq('business_id',activeBusinessId).order('invoice_date',{ascending:false}),
+  supabaseClient.from('journal_entries').select('id,business_id,entry_number,entry_date,description,reference_number,status,created_at,posted_at').eq('business_id',activeBusinessId).order('entry_date',{ascending:false}),
+  supabaseClient.from('ledger_accounts').select('id,business_id,account_code,account_name,account_type,is_active').eq('business_id',activeBusinessId).order('account_code',{ascending:true}),
+  supabaseClient.from('journal_lines').select('id,business_id,journal_entry_id,ledger_account_id,debit,credit').eq('business_id',activeBusinessId)
+ ]);
+ const keys=['invoiceBalances','journalEntries','ledgerAccounts','journalLines'];
+ tasks.forEach((task,index)=>{
+  if(task.status==='fulfilled'&&!task.value.error){accountingReports[keys[index]]=task.value.data||[];}
+  else{accountingReports[keys[index]]=[];const err=task.status==='rejected'?task.reason:task.value.error;accountingReportErrors.push(keys[index]+': '+(err?.message||'خطای دریافت اطلاعات'));console.warn('Accounting report query failed:',keys[index],err);}
+ });
+ return accountingReports;
+}
+
+function reportMoney(value,currencyId){
+ const currency=(cloudCurrencies||[]).find(x=>String(x.id)===String(currencyId));
+ const label=currency?(currency.symbol||currency.code):db.settings.baseCurrency;
+ return formatNumber(Number(value||0))+' '+label;
+}
+
+function renderAccountingReports(){
+ const notice=document.getElementById('accountingReportNotice');if(notice)notice.textContent=accountingReportErrors.length?'برخی گزارش‌ها در دسترس نیستند: '+accountingReportErrors.join(' | '):'اطلاعات گزارش از پایگاه داده دریافت شده است.';
+ const balancesBody=document.getElementById('invoiceBalancesTable');
+ if(balancesBody){
+  const rows=(accountingReports.invoiceBalances||[]).filter(x=>Number(x.remaining_amount||0)>0);
+  balancesBody.innerHTML=rows.length?rows.map(x=>{
+   const sale=['sale','sales','فروش'].includes(String(x.invoice_type||'').toLowerCase());
+   const person=(sale?db.customers:db.suppliers).find(p=>String(p.id)===String(sale?x.customer_id:x.supplier_id));
+   return `<tr><td>${sale?'فروش':'خرید'}</td><td>${safe(x.invoice_number||x.invoice_id)}</td><td>${safe(person?.name||(sale?'مشتری نامشخص':'تأمین‌کننده نامشخص'))}</td><td>${safe(x.invoice_date||'')}</td><td>${reportMoney(x.total_amount,x.currency_id)}</td><td>${reportMoney(x.paid_amount,x.currency_id)}</td><td><strong>${reportMoney(x.remaining_amount,x.currency_id)}</strong></td></tr>`;
+  }).join(''):emptyRow(7);
+ }
+ const ledgerBody=document.getElementById('ledgerSummaryTable');
+ if(ledgerBody){
+  const postedIds=new Set((accountingReports.journalEntries||[]).filter(e=>e.status==='posted').map(e=>String(e.id)));
+  const sums={};
+  (accountingReports.journalLines||[]).forEach(line=>{if(!postedIds.has(String(line.journal_entry_id)))return;const key=String(line.ledger_account_id);if(!sums[key])sums[key]={debit:0,credit:0};sums[key].debit+=Number(line.debit||0);sums[key].credit+=Number(line.credit||0);});
+  ledgerBody.innerHTML=(accountingReports.ledgerAccounts||[]).map(a=>{const v=sums[String(a.id)]||{debit:0,credit:0};const net=v.debit-v.credit;return `<tr><td>${safe(a.account_code)}</td><td>${safe(a.account_name)}</td><td>${safe(a.account_type)}</td><td>${formatNumber(Math.max(net,0))}</td><td>${formatNumber(Math.max(-net,0))}</td></tr>`;}).join('')||emptyRow(5);
+ }
+ renderJournalEntries();
+}
+
+function renderJournalEntries(){
+ const body=document.getElementById('journalEntriesTable');if(!body)return;
+ const search=(document.getElementById('journalSearch')?.value||'').toLowerCase();
+ const status=document.getElementById('journalStatusFilter')?.value||'all';
+ const entries=(accountingReports.journalEntries||[]).filter(e=>(status==='all'||String(e.status)===status)&&(`${e.entry_number||''} ${e.description||''} ${e.reference_number||''}`).toLowerCase().includes(search));
+ const totals={};
+ (accountingReports.journalLines||[]).forEach(l=>{const k=String(l.journal_entry_id);if(!totals[k])totals[k]={debit:0,credit:0};totals[k].debit+=Number(l.debit||0);totals[k].credit+=Number(l.credit||0);});
+ body.innerHTML=entries.length?entries.map(e=>{const t=totals[String(e.id)]||{debit:0,credit:0};return `<tr><td>${safe(e.entry_number)}</td><td>${safe(e.entry_date||'')}</td><td>${safe(e.description||'')}</td><td>${money(t.debit)}</td><td>${money(t.credit)}</td><td><span class="badge">${e.status==='posted'?'ثبت نهایی':'پیش‌نویس'}</span></td></tr>`;}).join(''):emptyRow(6);
+}
+
+const defaultDB={
+ sales:[],
+ purchases:[],
+ customers:[],
+ suppliers:[],
+ products:[],
+ finance:[],
+ cashboxes:[],
+ currencies:[
+  {id:1,name:"تومان",symbol:"تومان",rate:1},
+  {id:2,name:"دلار",symbol:"USD",rate:1},
+  {id:3,name:"یورو",symbol:"EUR",rate:1}
+ ],
+ settings:{
+  businessName:"Sina Arya",
+  baseCurrency:"تومان"
+ }
+};
+
+let db=loadDB();
+let currentLang="fa";
+
+function loadDB(){
+ try{
+  const saved=localStorage.getItem(DB_KEY);
+  if(!saved)return structuredClone(defaultDB);
+
+  const data=JSON.parse(saved);
+
+  Object.keys(defaultDB).forEach(key=>{
+   if(data[key]===undefined)data[key]=structuredClone(defaultDB[key]);
+  });
+  ['sales','purchases','customers','suppliers','products','finance','cashboxes','currencies'].forEach(key=>{
+   if(!Array.isArray(data[key]))data[key]=structuredClone(defaultDB[key]);
+  });
+  if(!data.settings||typeof data.settings!=='object')data.settings=structuredClone(defaultDB.settings);
+
+  return data;
+
+ }catch(e){
+  return structuredClone(defaultDB);
+ }
+}
+
+function saveDB(){
+ localStorage.setItem(DB_KEY,JSON.stringify(db));
+ updateDashboard();
+}
+
+function uid(){
+ return Date.now()+Math.floor(Math.random()*10000);
+}
+
+function formatNumber(value){
+ return Number(value||0).toLocaleString(
+  currentLang==="fa"?"fa-IR":"en-US"
+ );
+}
+
+function money(value){
+ return formatNumber(value)+" "+db.settings.baseCurrency;
+}
+
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+function dateNow(){
+ return new Date().toISOString().slice(0,10);
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+const titles={
+ dashboard:"داشبورد مدیریت",
+ sales:"فاکتورهای فروش",
+ purchases:"فاکتورهای خرید",
+ customers:"مدیریت مشتریان",
+ suppliers:"مدیریت تأمین‌کنندگان",
+ products:"مدیریت کالاها",
+ inventory:"مدیریت انبار",
+ finance:"صندوق و بانک",
+ currencies:"مدیریت ارزها",
+ reports:"گزارش‌های مالی",
+ journals:"اسناد حسابداری",
+ settings:"تنظیمات"
+};
+
+function showPage(name){
+
+ document.querySelectorAll(".page").forEach(page=>{
+  page.classList.remove("active");
+ });
+
+ const page=document.getElementById("page-"+name);
+
+ if(!page)return;
+
+ page.classList.add("active");
+ aryaLogActivity("بازدید از بخش",name);
+ if(name==="notifications")renderAryaNotifications();
+ if(name==="activity")renderAryaActivity();
+ if(name==="security")renderAryaSecurity();
+
+ document.querySelectorAll(".nav-btn").forEach(btn=>{
+  btn.classList.toggle("active",btn.dataset.page===name);
+ });
+
+ document.getElementById("pageTitle").textContent=
+ currentLang==="fa"?(titles[name]||({notifications:"مرکز اعلان‌ها",activity:"تاریخچه فعالیت‌ها",security:"وضعیت دسترسی و امنیت"}[name]||name)):name.toUpperCase();
+
+ document.getElementById("sidebar").classList.remove("open");
+
+ renderAll();
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  showPage(btn.dataset.page);
+ });
+});
+
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+function updateDashboard(){
+
+ const totalSales=db.sales.reduce((s,x)=>s+Number(x.total),0);
+ const totalPurchases=db.purchases.reduce((s,x)=>s+Number(x.total),0);
+
+ document.getElementById("totalSales").textContent=money(totalSales);
+ document.getElementById("totalPurchases").textContent=money(totalPurchases);
+
+ document.getElementById("totalCustomers").textContent=
+ formatNumber(db.customers.length);
+
+ document.getElementById("totalProducts").textContent=
+ formatNumber(db.products.length);
+
+ document.getElementById("reportSales").textContent=money(totalSales);
+ document.getElementById("reportPurchases").textContent=money(totalPurchases);
+
+ document.getElementById("reportIncome").textContent=
+ money(db.finance.filter(x=>x.type==="income"&&x.status==="posted").reduce((s,x)=>s+Number(x.amount),0));
+
+ document.getElementById("reportExpense").textContent=
+ money(db.finance.filter(x=>x.type==="expense"&&x.status==="posted").reduce((s,x)=>s+Number(x.amount),0));
+ document.getElementById("reportInvoiceCount").textContent=formatNumber(db.sales.length+db.purchases.length);
+ document.getElementById("reportLowStock").textContent=formatNumber(db.products.filter(x=>Number(x.stock)<=Number(x.minStock)).length);
+ const stockValue=db.products.reduce((sum,x)=>sum+(Number(x.stock)||0)*(Number(x.buy)||0),0);
+ document.getElementById("reportStockValue").textContent=money(stockValue);
+
+ renderRecent();
+}
+
+function renderRecent(){
+
+ const records=[
+  ...db.sales.map(x=>({...x,kind:"فروش"})),
+  ...db.purchases.map(x=>({...x,kind:"خرید"})),
+  ...db.finance.map(x=>({...x,kind:x.type==="income"?"دریافت":(x.type==="transfer"?"انتقال وجه":"پرداخت")}))
+ ];
+
+ records.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+
+ const rows=records.slice(0,8);
+
+ document.getElementById("recentActivities").innerHTML=
+ rows.length?rows.map(x=>`
+ <tr>
+  <td><span class="badge">${safe(x.kind)}</span></td>
+  <td>${safe(x.name||x.description||"ثبت اطلاعات")}</td>
+  <td>${money(x.total??x.amount)}</td>
+  <td>${safe(x.date)}</td>
+ </tr>
+ `).join(""):emptyRow(4);
+}
+
+function emptyRow(count){
+ return `<tr><td colspan="${count}" class="empty">هنوز اطلاعاتی ثبت نشده است.</td></tr>`;
+}
+
+/* =========================
+   CUSTOMERS & SUPPLIERS
+========================= */
+
+function openPerson(type,id=null){
+ const list=type==="customer"?db.customers:db.suppliers;
+ const old=list.find(x=>String(x.id)===String(id))||{};
+ const isCustomer=type==="customer";
+ openModal(isCustomer?"ثبت مشتری":"ثبت تأمین‌کننده",`
+  <form id="personForm">
+   <div class="form-grid">
+    <div class="form-group"><label>نام و نام خانوادگی / شرکت</label><input name="name" required value="${safe(old.name||"")}"></div>
+    <div class="form-group"><label>شماره تماس</label><input name="phone" value="${safe(old.phone||"")}"></div>
+    <div class="form-group"><label>آدرس</label><input name="address" value="${safe(old.address||"")}"></div>
+    <div class="form-group"><label>توضیحات</label><input name="note" value="${safe(old.note||"")}"></div>
+   </div>
+   <div class="form-actions"><button class="primary-btn" id="personSaveButton">ذخیره اطلاعات</button></div>
+  </form>
+ `);
+ document.getElementById("personForm").onsubmit=async e=>{
+  e.preventDefault();
+  const button=document.getElementById('personSaveButton');
+  button.disabled=true;button.textContent='در حال ذخیره...';
+  const data=Object.fromEntries(new FormData(e.target));
+  try{
+   if(!activeBusinessId||!activeUser)throw new Error('اتصال کسب‌وکار برقرار نیست؛ صفحه را دوباره بارگذاری کنید.');
+   let result;
+   if(isCustomer){
+    const payload={full_name:String(data.name||'').trim(),phone:data.phone||null,address:data.address||null,notes:data.note||null,business_id:activeBusinessId};
+    result=id?await supabaseClient.from('customers').update(payload).eq('id',id).eq('business_id',activeBusinessId).select('id,full_name,phone,address,notes').single():await supabaseClient.from('customers').insert(payload).select('id,full_name,phone,address,notes').single();
+   }else{
+    const payload={supplier_name:String(data.name||'').trim(),phone:data.phone||null,email:old.email||null,address:data.address||null,tax_number:old.tax_number||null,notes:data.note||null,business_id:activeBusinessId,created_by:activeUser.id,is_active:old.is_active===false?false:true};
+    if(id)delete payload.created_by;
+    result=id?await supabaseClient.from('suppliers').update(payload).eq('id',id).eq('business_id',activeBusinessId).select('id,supplier_name,phone,email,address,tax_number,notes,is_active').single():await supabaseClient.from('suppliers').insert(payload).select('id,supplier_name,phone,email,address,tax_number,notes,is_active').single();
+   }
+   if(result.error)throw result.error;
+   await loadPeopleFromSupabase();
+   saveDB();closeModal();renderPeople(type);toast('اطلاعات با موفقیت در حساب شما ذخیره شد.');
+  }catch(error){
+   console.error('People save error:',error);
+   toast('ذخیره انجام نشد: '+(error.message||'خطای نامشخص'));
+   button.disabled=false;button.textContent='ذخیره اطلاعات';
+  }
+ };
+}
+
+function renderPeople(type){
+
+ const list=type==="customer"?db.customers:db.suppliers;
+
+ const search=document.getElementById(
+  type==="customer"?"customerSearch":"supplierSearch"
+ ).value.toLowerCase();
+
+ const rows=list.filter(x=>
+  (x.name||"").toLowerCase().includes(search)||
+  (x.phone||"").includes(search)
+ );
+
+ const target=document.getElementById(
+  type==="customer"?"customersTable":"suppliersTable"
+ );
+
+ target.innerHTML=rows.length?rows.map(x=>`
+ <tr>
+  <td>${safe(x.name)}</td>
+  <td>${safe(x.phone)}</td>
+  <td>${safe(x.address)}</td>
+  <td>
+   <button class="edit-btn" onclick="openPerson('${type}','${x.id}')">ویرایش</button>
+   <button class="danger-btn" onclick="removeRecord('${type}','${x.id}')">حذف</button>
+  </td>
+ </tr>
+ `).join(""):emptyRow(4);
+}
+
+/* =========================
+   PRODUCTS
+========================= */
+
+function openProduct(id=null){
+
+ const old=db.products.find(x=>String(x.id)===String(id))||{};
+
+ openModal("ثبت و مدیریت کالا",`
+ <form id="productForm">
+  <div class="form-grid">
+   <div class="form-group">
+    <label>نام کالا</label>
+    <input name="name" required value="${safe(old.name||"")}">
+   </div>
+   <div class="form-group">
+    <label>کد کالا</label>
+    <input name="code" value="${safe(old.code||"")}">
+   </div>
+   <div class="form-group">
+    <label>قیمت خرید</label>
+    <input name="buy" type="number" min="0" step="0.01" required value="${old.buy??0}">
+   </div>
+   <div class="form-group">
+    <label>قیمت فروش</label>
+    <input name="sell" type="number" min="0" step="0.01" required value="${old.sell??0}">
+   </div>
+   <div class="form-group">
+    <label>موجودی</label>
+    <input name="stock" type="number" min="0" step="0.001" required value="${old.stock??0}">
+   </div>
+   <div class="form-group">
+    <label>حد هشدار موجودی</label>
+    <input name="minStock" type="number" min="0" step="0.001" value="${old.minStock??5}">
+   </div>
+  </div>
+  <div class="form-actions">
+   <button class="primary-btn" id="productSaveButton">ذخیره کالا</button>
+  </div>
+ </form>
+ `);
+
+ document.getElementById("productForm").onsubmit=async e=>{
+  e.preventDefault();
+  const button=document.getElementById('productSaveButton');
+  button.disabled=true;button.textContent='در حال ذخیره...';
+  const data=Object.fromEntries(new FormData(e.target));
+  const payload={
+   name:String(data.name||'').trim(),
+   code:String(data.code||'').trim()||null,
+   buy_price:Number(data.buy),
+   sell_price:Number(data.sell),
+   stock:Number(data.stock),
+   min_stock:Number(data.minStock||0),
+   business_id:activeBusinessId
+  };
+  try{
+   if(!activeBusinessId||!activeUser)throw new Error('اتصال کسب‌وکار برقرار نیست؛ صفحه را دوباره بارگذاری کنید.');
+   if(!payload.name)throw new Error('نام کالا الزامی است.');
+   if(![payload.buy_price,payload.sell_price,payload.stock,payload.min_stock].every(Number.isFinite))throw new Error('مقادیر عددی معتبر نیستند.');
+   let result;
+   if(id){
+    result=await supabaseClient.from('products')
+     .update({name:payload.name,code:payload.code,buy_price:payload.buy_price,sell_price:payload.sell_price,stock:payload.stock,min_stock:payload.min_stock})
+     .eq('id',id).eq('business_id',activeBusinessId)
+     .select('id,business_id,name,code,buy_price,sell_price,stock,min_stock,created_by,created_at').single();
+   }else{
+    payload.created_by=activeUser.id;
+    result=await supabaseClient.from('products')
+     .insert(payload)
+     .select('id,business_id,name,code,buy_price,sell_price,stock,min_stock,created_by,created_at').single();
+   }
+   if(result.error)throw result.error;
+   await loadProductsFromSupabase();
+   saveDB();closeModal();renderProducts();renderInventory();
+   toast('کالا با موفقیت در حساب شما ذخیره شد.');
+  }catch(error){
+   console.error('Product save error:',error);
+   toast('ذخیره کالا انجام نشد: '+(error.message||'خطای نامشخص'));
+   button.disabled=false;button.textContent='ذخیره کالا';
+  }
+ };
+}
+
+function renderProducts(){
+ const search=(document.getElementById("productSearch")?.value||'').toLowerCase();
+ const rows=db.products.filter(x=>(x.name||'').toLowerCase().includes(search)||(x.code||'').toLowerCase().includes(search));
+ document.getElementById("productsTable").innerHTML=rows.length?rows.map(x=>`
+ <tr>
+  <td>${safe(x.name)}</td>
+  <td>${safe(x.code)}</td>
+  <td>${money(x.buy)}</td>
+  <td>${money(x.sell)}</td>
+  <td>${formatNumber(x.stock)}</td>
+  <td>
+   <button class="edit-btn" onclick="openProduct('${safe(x.id)}')">ویرایش</button>
+   <button class="danger-btn" onclick="removeRecord('products','${safe(x.id)}')">حذف</button>
+  </td>
+ </tr>
+ `).join(''):emptyRow(6);
+}
+
+/* =========================
+   INVENTORY
+========================= */
+
+function renderInventory(){
+
+ document.getElementById("inventoryTable").innerHTML=
+ db.products.length?db.products.map(x=>`
+ <tr>
+  <td>${safe(x.name)}</td>
+  <td>${formatNumber(x.stock)}</td>
+  <td>${formatNumber(x.minStock)}</td>
+  <td>
+   <span class="badge" style="${Number(x.stock)<=Number(x.minStock)?"background:#ff637d22;color:#ff8194":""}">
+    ${Number(x.stock)<=Number(x.minStock)?"کمبود موجودی":"موجودی مناسب"}
+   </span>
+  </td>
+  <td>
+   <button class="edit-btn" onclick="adjustStock('${safe(x.id)}')">تغییر موجودی</button>
+  </td>
+ </tr>
+ `).join(""):emptyRow(5);
+}
+
+function adjustStock(id){
+
+ const product=db.products.find(x=>String(x.id)===String(id));
+ if(!product)return;
+
+ openModal("تغییر موجودی کالا",`
+ <form id="stockForm">
+  <p>${safe(product.name)} | موجودی فعلی: ${product.stock}</p>
+  <div class="form-group">
+   <label>نوع عملیات</label>
+   <select name="type">
+    <option value="in">ورود به انبار</option>
+    <option value="out">خروج از انبار</option>
+   </select>
+  </div>
+  <div class="form-group" style="margin-top:12px">
+   <label>تعداد</label>
+   <input type="number" name="qty" min="0.001" step="0.001" required>
+  </div>
+  <div class="form-actions">
+   <button class="primary-btn">ثبت تغییر</button>
+  </div>
+ </form>
+ `);
+
+ document.getElementById("stockForm").onsubmit=async e=>{
+  e.preventDefault();
+  const data=Object.fromEntries(new FormData(e.target));
+  const qty=Number(data.qty);
+  if(!Number.isFinite(qty)||qty<=0){toast('تعداد باید بیشتر از صفر باشد.');return;}
+  if(data.type==="out"&&qty>Number(product.stock)){
+   toast("موجودی کافی نیست.");
+   return;
+  }
+  const newStock=Number(product.stock)+(data.type==="in"?qty:-qty);
+  try{
+   if(!activeBusinessId)throw new Error('اتصال کسب‌وکار برقرار نیست.');
+   const result=await supabaseClient.from('products')
+    .update({stock:newStock})
+    .eq('id',product.id).eq('business_id',activeBusinessId)
+    .select('id,stock').single();
+   if(result.error)throw result.error;
+   await loadProductsFromSupabase();
+   saveDB();closeModal();renderInventory();renderProducts();
+   toast("موجودی در دیتابیس به‌روزرسانی شد.");
+  }catch(error){
+   console.error('Stock update error:',error);
+   toast('تغییر موجودی انجام نشد: '+(error.message||'خطای نامشخص'));
+  }
+ };
+}
+
+/* Invoice network guard: never leave the save button spinning forever. */
+async function invoiceQuery(query, label='درخواست فاکتور', timeoutMs=15000){
+ const controller=new AbortController();
+ let timer;
+ try{
+  const request=typeof query.abortSignal==='function'?query.abortSignal(controller.signal):query;
+  const timeout=new Promise((_,reject)=>{
+   timer=setTimeout(()=>{
+    controller.abort();
+    reject(new Error(label+' پس از ۱۵ ثانیه پاسخ نداد. اتصال اینترنت یا Supabase را بررسی کنید.'));
+   },timeoutMs);
+  });
+  return await Promise.race([Promise.resolve(request),timeout]);
+ }finally{
+  if(timer)clearTimeout(timer);
+ }
+}
+
+/* =========================
+   INVOICES
+========================= */
+
+function openInvoice(type,id=null){
+ const isSale=type==="sale",list=isSale?db.sales:db.purchases;
+ const old=list.find(x=>String(x.id)===String(id))||{};
+ if(old.id&&String(old.status||'draft').toLowerCase()!=='draft'){
+  toast('فاکتور نهایی‌شده قابل ویرایش نیست؛ برای اصلاح آن باید سند اصلاحی صادر شود.');
+  return;
+ }
+ const people=isSale?db.customers:db.suppliers;
+ if(!activeBusinessId||!activeUser){toast("اتصال حساب برقرار نیست؛ صفحه را دوباره بارگذاری کنید.");return;}
+ if(!people.length){toast(isSale?"ابتدا مشتری ثبت کنید.":"ابتدا تأمین‌کننده ثبت کنید.");return;}
+ if(!db.products.length){toast("ابتدا کالا ثبت کنید.");return;}
+ if(old.itemCount>1){toast("این فاکتور چند ردیف کالا دارد و از فرم تک‌ردیفی قابل ویرایش نیست.");return;}
+ if(old.id&&old.itemCount===1&&!old.productId){toast("ارتباط کالای این فاکتور با موجودی انبار مشخص نیست؛ برای جلوگیری از تغییر اشتباه موجودی، ویرایش آن متوقف شد.");return;}
+
+ const personOptions=people.map(x=>`<option value="${safe(x.id)}" ${String(old.personId)===String(x.id)?"selected":""}>${safe(x.name)}</option>`).join("");
+ const productOptions=db.products.map(x=>`<option value="${safe(x.id)}" ${String(old.productId)===String(x.id)?"selected":""}>${safe(x.name)} - موجودی ${formatNumber(x.stock)}</option>`).join("");
+ openModal(old.id?(isSale?"ویرایش فاکتور فروش":"ویرایش فاکتور خرید"):(isSale?"فاکتور فروش جدید":"فاکتور خرید جدید"),`
+ <form id="invoiceForm">
+  <div class="form-group"><label>${isSale?"انتخاب مشتری":"انتخاب تأمین‌کننده"}</label><select name="personId" required>${personOptions}</select></div>
+  <div class="form-group" style="margin-top:13px"><label>انتخاب کالا</label><select name="productId" id="invoiceProduct" required>${productOptions}</select></div>
+  <div class="form-grid" style="margin-top:13px">
+   <div class="form-group"><label>تعداد</label><input type="number" name="qty" min="0.001" step="0.001" value="${old.qty||1}" required></div>
+   <div class="form-group"><label>قیمت واحد</label><input type="number" name="price" id="invoicePrice" min="0" step="0.01" value="${old.price??''}" required></div>
+  </div>
+  <div class="form-group" style="margin-top:13px"><label>تاریخ</label><input type="date" name="date" value="${safe(old.date||dateNow())}" required></div>
+  <div class="form-actions"><button class="primary-btn" id="invoiceSaveButton">ذخیره فاکتور</button></div>
+ </form>`);
+ const form=document.getElementById("invoiceForm"),productSelect=document.getElementById("invoiceProduct"),priceInput=document.getElementById("invoicePrice");
+ function setPrice(){const p=db.products.find(x=>String(x.id)===String(productSelect.value));if(p&&!old.id)priceInput.value=isSale?p.sell:p.buy;}
+ productSelect.onchange=setPrice;if(!old.id)setPrice();
+
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  const button=document.getElementById('invoiceSaveButton');
+  if(!button||button.disabled)return;
+  button.disabled=true;
+  button.textContent='در حال ذخیره...';
+  let invoiceId=old.id||null, created=false, itemId=old.itemId||null;
+  let persisted=false;
+  const changedStocks=[];
+  const restoreButton=()=>{
+   if(document.body.contains(button)){
+    button.disabled=false;
+    button.textContent='ذخیره فاکتور';
+   }
+  };
+  try{
+   if(!activeBusinessId||!activeUser?.id)throw new Error('نشست کاربر یا کسب‌وکار معتبر نیست؛ دوباره وارد شوید.');
+   const data=Object.fromEntries(new FormData(form));
+   const product=db.products.find(x=>String(x.id)===String(data.productId));
+   const person=people.find(x=>String(x.id)===String(data.personId));
+   const qty=Number(data.qty), price=Number(data.price);
+   if(!product)throw new Error('کالای انتخاب‌شده معتبر نیست.');
+   if(!person)throw new Error('مشتری یا تأمین‌کننده انتخاب‌شده معتبر نیست.');
+   if(!Number.isFinite(qty)||qty<=0)throw new Error('تعداد باید بزرگ‌تر از صفر باشد.');
+   if(!Number.isFinite(price)||price<0)throw new Error('قیمت واحد معتبر نیست.');
+   if(!data.date)throw new Error('تاریخ فاکتور را وارد کنید.');
+
+   const previousProduct=db.products.find(x=>String(x.id)===String(old.productId));
+   const previousQty=Number(old.qty||0);
+   const stockDeltas=new Map();
+   if(previousProduct)stockDeltas.set(String(previousProduct.id),isSale?previousQty:-previousQty);
+   stockDeltas.set(String(product.id),(stockDeltas.get(String(product.id))||0)+(isSale?-qty:qty));
+   for(const [pid,delta] of stockDeltas){
+    const p=db.products.find(x=>String(x.id)===pid);
+    if(p&&Number(p.stock)+delta<0)throw new Error('موجودی کالا کافی نیست.');
+   }
+
+   // Prefer the currency already assigned to an active business cashbox.
+   // Otherwise use a real row from public.currencies (UUID), never local demo IDs.
+   let currencyId=old.currencyId||null;
+   if(currencyId && !cloudCurrencies.some(c=>String(c.id)===String(currencyId))) currencyId=null;
+   if(!currencyId){
+    const activeCashbox=(db.cashboxes||[]).find(x=>x.is_active!==false&&x.currency_id);
+    currencyId=activeCashbox?.currency_id||null;
+   }
+   if(!currencyId) currencyId=cloudCurrencies[0]?.id||null;
+   if(!currencyId)throw new Error('هیچ ارز واقعی در جدول currencies پیدا نشد. ابتدا ارز پایه را در پایگاه داده تعریف کنید؛ شناسه آزمایشی قابل استفاده نیست.');
+
+   const total=qty*price;
+   const header={
+    business_id:activeBusinessId,
+    invoice_type:isSale?'sales':'purchase',
+    customer_id:isSale?person.id:null,
+    supplier_id:isSale?null:person.id,
+    invoice_date:data.date,
+    currency_id:currencyId,
+    subtotal:total,
+    discount_amount:0,
+    tax_amount:0,
+    total_amount:total,
+    description:product.name,
+    status:old.status||'draft',
+    created_by:activeUser.id
+   };
+
+   if(old.id){
+    const updateResult=await invoiceQuery(
+     supabaseClient.from('invoices').update({
+      customer_id:header.customer_id,
+      supplier_id:header.supplier_id,
+      invoice_date:header.invoice_date,
+      currency_id:header.currency_id,
+      subtotal:header.subtotal,
+      discount_amount:0,
+      tax_amount:0,
+      total_amount:header.total_amount,
+      description:header.description
+     }).eq('id',old.id).eq('business_id',activeBusinessId).select('id').single(),
+     'ویرایش سربرگ فاکتور'
+    );
+    if(updateResult.error)throw updateResult.error;
+   }else{
+    const insertResult=await invoiceQuery(
+     supabaseClient.from('invoices').insert(header).select('id').single(),
+     'ثبت سربرگ فاکتور'
+    );
+    if(insertResult.error)throw insertResult.error;
+    invoiceId=String(insertResult.data.id);
+    created=true;
+   }
+
+   const itemPayload={
+    business_id:activeBusinessId,
+    invoice_id:invoiceId,
+    item_name:product.name,
+    description:'product_id:'+product.id,
+    quantity:qty,
+    unit_name:'عدد',
+    unit_price:price,
+    discount_amount:0,
+    tax_amount:0
+   };
+   let itemResult;
+   if(itemId){
+    itemResult=await invoiceQuery(
+     supabaseClient.from('invoice_items').update({
+      item_name:itemPayload.item_name,
+      description:itemPayload.description,
+      quantity:qty,
+      unit_name:'عدد',
+      unit_price:price,
+      discount_amount:0,
+      tax_amount:0
+     }).eq('id',itemId).eq('business_id',activeBusinessId).select('id').single(),
+     'ویرایش ردیف کالا'
+    );
+   }else{
+    itemResult=await invoiceQuery(
+     supabaseClient.from('invoice_items').insert(itemPayload).select('id').single(),
+     'ثبت ردیف کالا'
+    );
+    if(!itemResult.error)itemId=String(itemResult.data.id);
+   }
+   if(itemResult.error)throw itemResult.error;
+
+   for(const [pid,delta] of stockDeltas){
+    if(!delta)continue;
+    const p=db.products.find(x=>String(x.id)===pid);
+    if(!p)continue;
+    const before=Number(p.stock);
+    const after=before+delta;
+    const stockResult=await invoiceQuery(
+     supabaseClient.from('products').update({stock:after})
+      .eq('id',pid).eq('business_id',activeBusinessId).select('id').single(),
+     'به‌روزرسانی موجودی کالا'
+    );
+    if(stockResult.error)throw stockResult.error;
+    changedStocks.push({id:pid,stock:before});
+   }
+
+   // At this point the invoice and its stock changes are committed. A later refresh
+   // failure must not delete a successfully saved invoice.
+   persisted=true;
+   closeModal();
+   toast('فاکتور در پایگاه داده ثبت شد. در حال تازه‌سازی اطلاعات...');
+   try{
+    await Promise.all([
+     invoiceQuery(Promise.resolve(loadProductsFromSupabase()),'بارگذاری دوباره کالاها'),
+     invoiceQuery(Promise.resolve(loadInvoicesFromSupabase()),'بارگذاری دوباره فاکتورها')
+    ]);
+    saveDB();renderSales();renderPurchases();renderInventory();updateDashboard();
+    toast('فاکتور با موفقیت ثبت و اطلاعات به‌روزرسانی شد.');
+   }catch(refreshError){
+    console.error('Invoice saved but refresh failed:',refreshError);
+    toast('فاکتور ثبت شده است؛ اما تازه‌سازی اطلاعات انجام نشد. یک‌بار صفحه را تازه‌سازی کنید.');
+   }
+  }catch(error){
+   console.error('Invoice save error:',error);
+   if(!persisted){
+    // Best-effort compensation for partial writes. Each request is time-limited.
+    for(const item of changedStocks.reverse()){
+     try{
+      await invoiceQuery(supabaseClient.from('products').update({stock:item.stock})
+       .eq('id',item.id).eq('business_id',activeBusinessId),'بازگردانی موجودی',8000);
+     }catch(rollbackError){console.error('Stock rollback failed:',rollbackError);}
+    }
+    if(created&&invoiceId){
+     try{await invoiceQuery(supabaseClient.from('invoice_items').delete().eq('invoice_id',invoiceId).eq('business_id',activeBusinessId),'پاک‌سازی ردیف ناقص',8000);}catch(cleanupError){console.error(cleanupError);}
+     try{await invoiceQuery(supabaseClient.from('invoices').delete().eq('id',invoiceId).eq('business_id',activeBusinessId),'پاک‌سازی سربرگ ناقص',8000);}catch(cleanupError){console.error(cleanupError);}
+    }
+   }
+   toast('ثبت فاکتور انجام نشد: '+(error?.message||String(error)||'خطای نامشخص'));
+  }finally{
+   restoreButton();
+  }
+ };
+}
+
+function renderInvoiceTable(type){
+
+ const isSale=type==="sale";
+
+ const list=isSale?db.sales:db.purchases;
+
+ const search=document.getElementById(
+  isSale?"salesSearch":"purchaseSearch"
+ ).value.toLowerCase();
+
+ const rows=list.filter(x=>
+  String(x.name).toLowerCase().includes(search)||
+  String(x.number).toLowerCase().includes(search)
+ );
+
+ const balanceRows=accountingReports?.invoiceBalances||[];
+ const balanceById=new Map(balanceRows.map(b=>[String(b.invoice_id),b]));
+ document.getElementById(
+  isSale?"salesTable":"purchasesTable"
+ ).innerHTML=rows.length?rows.map(x=>{
+  const b=balanceById.get(String(x.id));
+  const total=Number(b?.total_amount??x.total??0);
+  const paid=Number(b?.paid_amount??0);
+  const remaining=Math.max(0,Number(b?.remaining_amount??total));
+  const settlementStatus=remaining<=0.000001?'تسویه کامل':(paid>0?'تسویه جزئی':'تسویه‌نشده');
+  const statusClass=remaining<=0.000001?'arya-settlement-paid':(paid>0?'arya-settlement-partial':'arya-settlement-unpaid');
+  return `
+ <tr>
+  <td>${safe(x.number)}</td>
+  <td>${safe(x.name)}</td>
+  <td>${reportMoney(total,x.currencyId)}</td>
+  <td>${reportMoney(paid,x.currencyId)}</td>
+  <td><strong>${reportMoney(remaining,x.currencyId)}</strong></td>
+  <td><span class="arya-settlement-badge ${statusClass}">${settlementStatus}</span></td>
+  <td>${safe(x.date)}</td>
+  <td>
+   ${String(x.status||'draft').toLowerCase()==='draft'
+    ? `<span class="arya-pill" style="background:#f0ad4e22;color:#f2bd68">پیش‌نویس</span>
+       <button class="primary-btn" style="margin:4px" onclick="confirmFinalizeInvoice('${safe(type)}','${safe(x.id)}')">نهایی‌سازی</button>
+       <button class="edit-btn" ${x.itemCount>1?'disabled title="این فاکتور چند ردیف دارد"':''} onclick="openInvoice('${type}','${safe(x.id)}')">ویرایش</button>
+       <button class="danger-btn" onclick="removeRecord('${safe(type)}','${safe(x.id)}')">لغو</button>`
+    : String(x.status||'').toLowerCase()==='posted'
+      ? `<span class="arya-pill" style="background:#19c99522;color:#38dbaa">نهایی‌شده</span>
+         <button class="secondary-btn" onclick="openInvoiceSettlement('${safe(type)}','${safe(x.id)}')">تسویه</button>`
+      : `<span class="arya-pill">${safe(x.status||'نامشخص')}</span>`}
+  </td>
+ </tr>`;
+ }).join(""):emptyRow(8);
+}
+
+function confirmFinalizeInvoice(type,id){
+ const isSale=type==='sale';
+ const invoice=(isSale?db.sales:db.purchases).find(x=>String(x.id)===String(id));
+ if(!invoice){toast('فاکتور موردنظر پیدا نشد.');return;}
+ if(String(invoice.status||'draft').toLowerCase()!=='draft'){
+  toast('فقط فاکتور پیش‌نویس قابل نهایی‌سازی است.');return;
+ }
+ const title=isSale?'فاکتور فروش':'فاکتور خرید';
+ openModal('تأیید نهایی‌سازی فاکتور',`
+  <div class="arya-finalize-confirm" style="text-align:center;padding:8px 4px">
+   <div style="width:62px;height:62px;margin:0 auto 14px;border-radius:21px;display:grid;place-items:center;background:#2878ed22;border:1px solid #2878ed55;font-size:29px">📘</div>
+   <h3 style="margin:0 0 12px">${title} شماره ${safe(invoice.number)}</h3>
+   <p class="muted" style="line-height:2">طرف حساب: <strong>${safe(invoice.name)}</strong><br>مبلغ کل: <strong>${reportMoney(invoice.total,invoice.currencyId)}</strong></p>
+   <p style="font-size:12px;line-height:2;color:var(--muted)">با تأیید، فاکتور قفل می‌شود و سند حسابداری آن در دفتر کل ثبت نهایی خواهد شد. این عملیات برای فاکتور ثبت‌شده قابل برگشت مستقیم نیست.</p>
+   <div class="form-actions" style="justify-content:center;margin-top:22px">
+    <button type="button" class="primary-btn" id="confirmFinalizeButton" onclick="finalizeInvoiceNow('${safe(type)}','${safe(id)}')">بله، نهایی کن</button>
+    <button type="button" class="secondary-btn" onclick="closeModal()">خیر، انصراف</button>
+   </div>
+  </div>`);
+}
+
+async function finalizeInvoiceNow(type,id){
+ const button=document.getElementById('confirmFinalizeButton');
+ if(!button||button.disabled)return;
+ const isSale=type==='sale';
+ const invoice=(isSale?db.sales:db.purchases).find(x=>String(x.id)===String(id));
+ if(!invoice){toast('فاکتور موردنظر پیدا نشد.');closeModal();return;}
+ if(String(invoice.status||'draft').toLowerCase()!=='draft'){
+  toast('وضعیت فاکتور تغییر کرده است؛ فهرست را تازه‌سازی کنید.');closeModal();return;
+ }
+ button.disabled=true;button.textContent='در حال ثبت سند حسابداری...';
+ try{
+  const result=await invoiceQuery(
+   supabaseClient.rpc('finalize_invoice',{p_invoice_id:id}),
+   'نهایی‌سازی فاکتور',20000
+  );
+  if(result.error)throw result.error;
+  if(!result.data||result.data.success!==true)throw new Error(result.data?.message||'پاسخ معتبر از سرویس نهایی‌سازی دریافت نشد.');
+  closeModal();
+  toast(result.data.already_finalized?'این فاکتور قبلاً نهایی شده بود.':'سند حسابداری با موفقیت ثبت نهایی شد.');
+  // The database commit has succeeded. Refresh each view independently so a
+  // report refresh problem cannot misreport the finalization as failed.
+  const refreshes=await Promise.allSettled([
+   loadInvoicesFromSupabase(),
+   loadAccountingReportsFromSupabase()
+  ]);
+  if(refreshes.some(x=>x.status==='rejected')){
+   console.warn('Invoice finalized; refresh warning:',refreshes);
+   toast('فاکتور نهایی شده است؛ برای نمایش وضعیت جدید صفحه را تازه‌سازی کنید.');
+  }
+  saveDB();renderSales();renderPurchases();renderAccountingReports();updateDashboard();
+ }catch(error){
+  console.error('Invoice finalization error:',error);
+  const message=error?.message||String(error)||'خطای نامشخص';
+  toast('نهایی‌سازی انجام نشد: '+message);
+  button.disabled=false;button.textContent='تلاش دوباره';
+ }
+}
+
+function openInvoiceSettlement(type,id){
+ const isSale=type==='sale';
+ const invoice=(isSale?db.sales:db.purchases).find(x=>String(x.id)===String(id));
+ if(!invoice){toast('فاکتور موردنظر پیدا نشد.');return;}
+ if(String(invoice.status||'draft').toLowerCase()!=='posted'){
+  toast('تسویه فقط برای فاکتور نهایی‌شده امکان‌پذیر است.');return;
+ }
+ const balance=(accountingReports?.invoiceBalances||[]).find(x=>String(x.invoice_id)===String(id));
+ const total=Number(balance?.total_amount??invoice.total??0);
+ const paid=Number(balance?.paid_amount??0);
+ const remaining=Math.max(0,Number(balance?.remaining_amount??total));
+ const boxes=(db.cashboxes||[]).filter(x=>x.is_active!==false&&String(x.currency_id)===String(invoice.currencyId)&&x.ledger_account_id);
+ const state=remaining<=0.000001?'تسویه کامل':(paid>0?'تسویه جزئی':'تسویه‌نشده');
+ if(remaining<=0.000001){
+  openModal(isSale?'وضعیت تسویه فاکتور فروش':'وضعیت تسویه فاکتور خرید',`
+   <div class="arya-settlement-summary">
+    <div><small>شماره فاکتور</small><strong>${safe(invoice.number)}</strong></div>
+    <div><small>طرف حساب</small><strong>${safe(invoice.name)}</strong></div>
+    <div><small>مبلغ کل</small><strong>${reportMoney(total,invoice.currencyId)}</strong></div>
+    <div><small>پرداخت‌شده</small><strong>${reportMoney(paid,invoice.currencyId)}</strong></div>
+    <div><small>مانده</small><strong class="arya-settlement-remaining">${reportMoney(remaining,invoice.currencyId)}</strong></div>
+    <div><small>وضعیت</small><strong>${state}</strong></div>
+   </div>
+   <div class="arya-settlement-note"><strong>این فاکتور تسویه کامل شده است.</strong><p>مانده قابل پرداختی برای این فاکتور وجود ندارد.</p></div>
+   <div class="form-actions"><button class="primary-btn" onclick="closeModal()">بستن</button></div>`);
+  return;
+ }
+ if(!boxes.length){toast('برای این ارز، صندوق یا حساب بانکی فعال با حساب معین معتبر پیدا نشد.');return;}
+ openModal(isSale?'تسویه فاکتور فروش':'تسویه فاکتور خرید',`
+  <div class="arya-settlement-summary">
+   <div><small>شماره فاکتور</small><strong>${safe(invoice.number)}</strong></div>
+   <div><small>${isSale?'مشتری':'تأمین‌کننده'}</small><strong>${safe(invoice.name)}</strong></div>
+   <div><small>مبلغ کل</small><strong>${reportMoney(total,invoice.currencyId)}</strong></div>
+   <div><small>پرداخت‌شده</small><strong>${reportMoney(paid,invoice.currencyId)}</strong></div>
+   <div><small>مانده قابل تسویه</small><strong class="arya-settlement-remaining">${reportMoney(remaining,invoice.currencyId)}</strong></div>
+   <div><small>وضعیت فعلی</small><strong>${state}</strong></div>
+  </div>
+  <form id="invoiceSettlementForm" onsubmit="event.preventDefault();submitInvoiceSettlement('${safe(type)}','${safe(id)}')">
+   <div style="font-weight:800;margin:16px 0 7px">نوع تسویه را انتخاب کن</div>
+   <div style="font-weight:800;margin:16px 0 7px">روش تسویه را انتخاب کن</div>
+   <div class="arya-settle-choice">
+    <label><input type="radio" name="settlementMode" value="full" checked> تسویه کامل</label>
+    <label class="partial-choice">
+     <span class="partial-choice-title"><input type="radio" name="settlementMode" value="partial"> تسویه مبلغ دلخواه</span>
+     <input id="settlementAmount" name="amount" type="number" min="0.01" max="${remaining}" step="0.01" value="${remaining}" required readonly aria-label="مبلغ تسویه دلخواه" placeholder="مبلغ را وارد کنید">
+     <small>حداکثر: ${reportMoney(remaining,invoice.currencyId)}</small>
+    </label>
+   </div>
+   <div class="form-group" style="margin-top:12px"><label>صندوق / حساب بانکی</label>
+    <select name="cashboxId" required>${boxes.map(x=>`<option value="${safe(x.id)}">${safe(x.cashbox_name)} — ${safe(currencyLabel(x.currency_id))}</option>`).join('')}</select>
+   </div>
+   <div class="form-grid" style="margin-top:12px">
+    <div class="form-group"><label>روش پرداخت</label><select name="paymentMethod"><option value="cash">نقدی</option><option value="bank">بانکی</option><option value="card">کارت‌خوان</option><option value="transfer">انتقال بانکی</option><option value="other">سایر</option></select></div>
+    <div class="form-group"><label>تاریخ پرداخت</label><input type="date" name="paymentDate" value="${dateNow()}" required></div>
+   </div>
+   <div class="form-group" style="margin-top:12px"><label>شماره پیگیری (اختیاری)</label><input name="referenceNumber" maxlength="120" placeholder="شماره رسید یا پیگیری"></div>
+   <div class="form-group" style="margin-top:12px"><label>توضیحات (اختیاری)</label><input name="description" maxlength="500" placeholder="توضیحات پرداخت"></div>
+   <div class="form-actions" style="margin-top:18px">
+    <button class="primary-btn" id="submitInvoiceSettlementButton" type="submit">ثبت تسویه</button>
+    <button class="secondary-btn" type="button" onclick="closeModal()">خیر، انصراف</button>
+   </div>
+  </form>`);
+ const form=document.getElementById('invoiceSettlementForm');
+ const amountInput=document.getElementById('settlementAmount');
+ form.querySelectorAll('input[name="settlementMode"]').forEach(radio=>radio.addEventListener('change',()=>{
+  const full=form.querySelector('input[name="settlementMode"]:checked')?.value==='full';
+  amountInput.readOnly=full;
+  amountInput.value=full?String(remaining):'';
+  amountInput.placeholder=full?'':`حداکثر ${remaining}`;
+  if(!full) amountInput.focus();
+ }));
+}
+
+async function submitInvoiceSettlement(type,id){
+ const form=document.getElementById('invoiceSettlementForm');
+ const button=document.getElementById('submitInvoiceSettlementButton');
+ if(!form||!button||button.disabled)return;
+ const isSale=type==='sale';
+ const invoice=(isSale?db.sales:db.purchases).find(x=>String(x.id)===String(id));
+ if(!invoice){toast('فاکتور موردنظر پیدا نشد.');closeModal();return;}
+ const balance=(accountingReports?.invoiceBalances||[]).find(x=>String(x.invoice_id)===String(id));
+ const remaining=Math.max(0,Number(balance?.remaining_amount??invoice.total??0));
+ const data=new FormData(form);
+ const mode=String(data.get('settlementMode')||'full');
+ const amount=mode==='full'?remaining:Number(data.get('amount'));
+ const cashboxId=String(data.get('cashboxId')||'');
+ const paymentDate=String(data.get('paymentDate')||'');
+ if(!Number.isFinite(amount)||amount<=0){toast('مبلغ تسویه باید بیشتر از صفر باشد.');return;}
+ if(amount>remaining+0.000001){toast('مبلغ واردشده از مانده فاکتور بیشتر است.');return;}
+ if(!cashboxId||!paymentDate){toast('انتخاب صندوق و تاریخ پرداخت الزامی است.');return;}
+ const cashbox=(db.cashboxes||[]).find(x=>String(x.id)===cashboxId&&x.is_active!==false);
+ if(!cashbox||String(cashbox.currency_id)!==String(invoice.currencyId)||!cashbox.ledger_account_id){toast('صندوق انتخاب‌شده معتبر نیست یا ارز آن با فاکتور یکسان نیست.');return;}
+ button.disabled=true;button.textContent='در حال ثبت پرداخت...';
+ try{
+  const paymentId=(window.crypto&&typeof window.crypto.randomUUID==='function')?window.crypto.randomUUID():('xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16);}));
+  const result=await invoiceQuery(supabaseClient.rpc('post_invoice_payment',{
+   p_payment_id:paymentId,
+   p_invoice_id:id,
+   p_cashbox_id:cashboxId,
+   p_payment_amount:amount,
+   p_payment_date:paymentDate,
+   p_payment_method:String(data.get('paymentMethod')||'cash'),
+   p_reference_number:String(data.get('referenceNumber')||'').trim()||null,
+   p_description:String(data.get('description')||'').trim()||null
+  }),'ثبت تسویه فاکتور',25000);
+  if(result.error)throw result.error;
+  if(!result.data||result.data.success!==true)throw new Error(result.data?.message||'پاسخ معتبر از سرویس ثبت پرداخت دریافت نشد.');
+  closeModal();
+  toast(result.data.duplicate?'این پرداخت قبلاً ثبت شده است.':'پرداخت فاکتور با موفقیت ثبت شد.');
+  const refreshes=await Promise.allSettled([loadAccountingReportsFromSupabase(),loadFinanceFromSupabase()]);
+  if(refreshes.some(x=>x.status==='rejected'))toast('پرداخت ثبت شده؛ اما تازه‌سازی اطلاعات کامل نشد. صفحه را تازه‌سازی کنید.');
+  saveDB();renderSales();renderPurchases();renderAccountingReports();renderCashboxes();renderFinance();updateDashboard();
+ }catch(error){
+  console.error('Invoice settlement error:',error);
+  toast('ثبت تسویه انجام نشد: '+(error?.message||String(error)||'خطای نامشخص'));
+  button.disabled=false;button.textContent='تلاش دوباره';
+ }
+}
+
+function renderSales(){renderInvoiceTable("sale")}
+function renderPurchases(){renderInvoiceTable("purchase")}
+
+/* =========================
+   CASHBOX / BANK MANAGEMENT
+========================= */
+
+function currencyLabel(currencyId){
+ const c=(cloudCurrencies||[]).find(x=>String(x.id)===String(currencyId));
+ return c ? (c.name_fa||c.name_en||c.code) : 'ارز نامشخص';
+}
+
+function renderCashboxes(){
+ const body=document.getElementById('cashboxesTable');
+ if(!body)return;
+ const rows=db.cashboxes||[];
+ body.innerHTML=rows.length?rows.map(x=>{
+  const currency=currencyLabel(x.currency_id);
+  const ledgerName=x.ledger_account_name||x.ledger_account_id||'—';
+  const active=x.is_active!==false;
+  const type=String(x.cashbox_name||'').toLowerCase().includes('بانک')?'حساب بانکی':'صندوق نقدی';
+  return `<tr>
+   <td>${safe(x.cashbox_name)}</td>
+   <td><span class="badge">${type}</span></td>
+   <td>${safe(currency)}</td>
+   <td><strong>${formatNumber(Number(x.current_balance||0))} ${safe((cloudCurrencies||[]).find(c=>String(c.id)===String(x.currency_id))?.symbol||currency)}</strong></td>
+   <td>${safe(ledgerName)}</td>
+   <td><span class="badge">${active?'فعال':'غیرفعال'}</span></td>
+   <td>
+    <button class="edit-btn" onclick="openCashbox('${safe(x.id)}')">ویرایش</button>
+    <button class="${active?'danger-btn':'edit-btn'}" onclick="toggleCashbox('${safe(x.id)}',${active?'false':'true'})">${active?'غیرفعال‌سازی':'فعال‌سازی'}</button>
+   </td>
+  </tr>`;
+ }).join(''):emptyRow(7);
+}
+
+async function openCashbox(id=null){
+ const old=(db.cashboxes||[]).find(x=>String(x.id)===String(id))||{};
+ if(!cloudCurrencies?.length){
+  try{await loadCurrenciesFromSupabase();}catch(e){toast('دریافت فهرست ارزها ناموفق بود: '+(e.message||''));return;}
+ }
+ const currencies=cloudCurrencies||[];
+ if(!currencies.length){toast('برای ایجاد صندوق، ابتدا باید حداقل یک ارز در جدول currencies وجود داشته باشد.');return;}
+ const selectedCurrency=String(old.currency_id||currencies[0].id);
+ const name=old.cashbox_name||'';
+ const description=old.description||'';
+ const hasPostedHistory=!!id&&(db.finance||[]).some(x=>x.status==='posted'&&(String(x.cashboxId)===String(id)||String(x.fromCashboxId)===String(id)||String(x.toCashboxId)===String(id)));
+ openModal(id?'ویرایش صندوق / حساب بانکی':'ایجاد صندوق / حساب بانکی',`
+  <form id="cashboxForm">
+   <div class="form-group">
+    <label>نوع حساب</label>
+    <select name="kind" id="cashboxKind">
+     <option value="cash" ${name.toLowerCase().includes('بانک')?'':'selected'}>صندوق نقدی</option>
+     <option value="bank" ${name.toLowerCase().includes('بانک')?'selected':''}>حساب بانکی</option>
+    </select>
+   </div>
+   <div class="form-group" style="margin-top:12px">
+    <label>نام صندوق / بانک</label>
+    <input name="cashbox_name" maxlength="120" required value="${safe(name)}" placeholder="مثلاً صندوق اصلی یا بانک ملی">
+   </div>
+   <div class="form-group" style="margin-top:12px">
+    <label>ارز حساب</label>
+    <select name="currency_id" required ${hasPostedHistory?'disabled':''}>
+     ${currencies.map(c=>`<option value="${safe(c.id)}" ${String(c.id)===selectedCurrency?'selected':''}>${safe(c.name_fa||c.name_en||c.code)} (${safe(c.code)})</option>`).join('')}
+    </select>
+    ${hasPostedHistory?'<small class="muted">به‌دلیل وجود سند ثبت‌شده، ارز این حساب قابل تغییر نیست.</small>':''}
+   </div>
+   <div class="form-group" style="margin-top:12px">
+    <label>توضیحات (اختیاری)</label>
+    <textarea name="description" rows="3" maxlength="500">${safe(description)}</textarea>
+   </div>
+   <div class="form-actions"><button class="primary-btn" id="saveCashboxButton">${id?'ذخیره تغییرات':'ایجاد حساب'}</button></div>
+  </form>
+ `);
+ document.getElementById('cashboxForm').onsubmit=async e=>{
+  e.preventDefault();
+  const button=document.getElementById('saveCashboxButton');
+  button.disabled=true;button.textContent='در حال ذخیره...';
+  try{
+   if(!activeBusinessId||!activeUser?.id)throw new Error('نشست کاربر یا کسب‌وکار معتبر نیست؛ دوباره وارد شوید.');
+   const data=Object.fromEntries(new FormData(e.target));
+   const cleanName=String(data.cashbox_name||'').trim();
+   if(!cleanName)throw new Error('نام صندوق یا بانک را وارد کنید.');
+   if(!currencies.some(c=>String(c.id)===String(data.currency_id)))throw new Error('ارز انتخاب‌شده معتبر نیست.');
+   const payload={
+    cashbox_name:cleanName,
+    currency_id:hasPostedHistory?old.currency_id:data.currency_id,
+    description:String(data.description||'').trim()||null
+   };
+   if(id){
+    const result=await supabaseClient.from('cashboxes').update(payload)
+     .eq('id',id).eq('business_id',activeBusinessId).select('id').single();
+    if(result.error)throw result.error;
+   }else{
+    const prefix=data.kind==='bank'?'BANK':'CASH';
+    const code=prefix+'-'+Date.now().toString().slice(-9);
+    const ledgerResult=await supabaseClient.from('ledger_accounts').insert({
+     business_id:activeBusinessId,
+     account_code:code,
+     account_name:cleanName,
+     account_type:'asset',
+     description:payload.description,
+     is_active:true
+    }).select('id').single();
+    if(ledgerResult.error)throw ledgerResult.error;
+    const cashboxResult=await supabaseClient.from('cashboxes').insert({
+     business_id:activeBusinessId,
+     cashbox_name:cleanName,
+     currency_id:data.currency_id,
+     ledger_account_id:ledgerResult.data.id,
+     description:payload.description,
+     is_active:true,
+     created_by:activeUser.id
+    }).select('id').single();
+    if(cashboxResult.error){
+     // Compensate the first insert so an orphan ledger account is not left behind.
+     await supabaseClient.from('ledger_accounts').delete()
+      .eq('id',ledgerResult.data.id).eq('business_id',activeBusinessId);
+     throw cashboxResult.error;
+    }
+   }
+   await loadFinanceFromSupabase();
+   saveDB();closeModal();renderCashboxes();renderFinance();
+   toast(id?'اطلاعات صندوق بروزرسانی شد.':'صندوق / حساب بانکی با حساب کل متصل ایجاد شد.');
+  }catch(error){
+   console.error('Cashbox save error:',error);
+   toast('ذخیره صندوق انجام نشد: '+(error.message||'خطای نامشخص'));
+   button.disabled=false;button.textContent=id?'ذخیره تغییرات':'ایجاد حساب';
+  }
+ };
+}
+
+async function toggleCashbox(id,activate){
+ if(!activeBusinessId)return toast('اتصال کسب‌وکار برقرار نیست.');
+ if(!activate && (db.finance||[]).some(x=>String(x.cashboxId)===String(id) && x.status==='posted')){
+  return toast('این حساب گردش ثبت‌شده دارد و برای حفظ سوابق فقط باید از طریق مدیریت حساب‌ها غیرفعال شود.');
+ }
+ if(!window.confirm(activate?'این حساب دوباره فعال شود؟':'این حساب غیرفعال شود؟'))return;
+ try{
+  const result=await supabaseClient.from('cashboxes').update({is_active:!!activate})
+   .eq('id',id).eq('business_id',activeBusinessId).select('id').single();
+  if(result.error)throw result.error;
+  await loadFinanceFromSupabase();saveDB();renderCashboxes();renderFinance();
+  toast(activate?'حساب فعال شد.':'حساب غیرفعال شد؛ سوابق آن حفظ شده است.');
+ }catch(error){
+  console.error('Cashbox status error:',error);
+  toast('تغییر وضعیت انجام نشد: '+(error.message||'خطای نامشخص'));
+ }
+}
+
+/* =========================
+   FINANCE
+========================= */
+
+function openFinance(id=null){
+ const old=db.finance.find(x=>String(x.id)===String(id))||{};
+ if(id && old.status && old.status!=='draft'){toast('تراکنش ثبت‌شده قابل ویرایش مستقیم نیست؛ اصلاح آن باید با سند اصلاحی انجام شود.');return;}
+ const cashboxes=(db.cashboxes||[]).filter(x=>x.is_active!==false);
+ if(!cashboxes.length){toast('ابتدا یک صندوق یا حساب بانکی فعال ایجاد کنید.');return;}
+ const initialType=old.type==='transfer'?'transfer':(old.type||'income');
+ const selectedCashbox=String(old.cashboxId||old.toCashboxId||cashboxes[0].id);
+ const selectedFrom=String(old.fromCashboxId||cashboxes[0].id);
+ const selectedTo=String(old.toCashboxId||cashboxes.find(x=>String(x.id)!==selectedFrom)?.id||cashboxes[0].id);
+ openModal(id?'ویرایش تراکنش مالی':'ثبت تراکنش مالی',`
+ <form id="financeForm">
+  <div class="form-group"><label>نوع عملیات</label><select name="type" id="financeType">
+   <option value="income" ${initialType==='income'?'selected':''}>دریافت وجه</option>
+   <option value="expense" ${initialType==='expense'?'selected':''}>پرداخت وجه</option>
+   <option value="transfer" ${initialType==='transfer'?'selected':''}>انتقال بین صندوق‌ها و بانک‌ها</option>
+  </select></div>
+  <div id="financeSingleBox" class="form-group" style="margin-top:12px"><label>صندوق / حساب بانکی</label><select name="cashboxId">${cashboxes.map(x=>`<option value="${safe(x.id)}" ${String(x.id)===selectedCashbox?'selected':''}>${safe(x.cashbox_name)} — ${safe(currencyLabel(x.currency_id))}</option>`).join('')}</select></div>
+  <div id="financeTransferBoxes" class="form-grid" style="display:none;margin-top:12px">
+   <div class="form-group"><label>حساب مبدأ</label><select name="fromCashboxId" id="transferFrom">${cashboxes.map(x=>`<option value="${safe(x.id)}" ${String(x.id)===selectedFrom?'selected':''}>${safe(x.cashbox_name)} — ${safe(currencyLabel(x.currency_id))}</option>`).join('')}</select></div>
+   <div class="form-group"><label>حساب مقصد</label><select name="toCashboxId" id="transferTo">${cashboxes.map(x=>`<option value="${safe(x.id)}" ${String(x.id)===selectedTo?'selected':''}>${safe(x.cashbox_name)} — ${safe(currencyLabel(x.currency_id))}</option>`).join('')}</select></div>
+  </div>
+  <div class="form-group" style="margin-top:12px"><label>شرح عملیات</label><input name="description" required maxlength="500" value="${safe(old.description||'')}"></div>
+  <div class="form-group" style="margin-top:12px"><label id="financeAmountLabel">مبلغ</label><input type="number" min="0.01" step="0.01" name="amount" required value="${old.amount||''}"></div>
+  <div class="form-group" style="margin-top:12px"><label>تاریخ</label><input type="date" name="date" value="${safe(old.date||dateNow())}" required></div>
+  <div class="form-actions"><button class="primary-btn" id="saveFinanceButton">ذخیره پیش‌نویس</button></div>
+ </form>`);
+ const form=document.getElementById('financeForm');
+ const typeSelect=document.getElementById('financeType');
+ const single=document.getElementById('financeSingleBox');
+ const transfer=document.getElementById('financeTransferBoxes');
+ const fromSelect=document.getElementById('transferFrom');
+ const toSelect=document.getElementById('transferTo');
+ const amountLabel=document.getElementById('financeAmountLabel');
+ function syncFinanceType(){
+  const isTransfer=typeSelect.value==='transfer';
+  single.style.display=isTransfer?'none':'block';transfer.style.display=isTransfer?'grid':'none';
+  amountLabel.textContent=isTransfer?'مبلغ انتقال (در ارز مشترک دو حساب)':'مبلغ';
+  if(isTransfer&&fromSelect.value===toSelect.value){const other=cashboxes.find(x=>String(x.id)!==String(fromSelect.value));if(other)toSelect.value=String(other.id);}
+ }
+ typeSelect.addEventListener('change',syncFinanceType);fromSelect.addEventListener('change',syncFinanceType);syncFinanceType();
+ form.onsubmit=async e=>{
+  e.preventDefault();const button=document.getElementById('saveFinanceButton');if(button.disabled)return;
+  button.disabled=true;button.textContent='در حال ذخیره...';
+  try{
+   if(!activeBusinessId||!activeUser?.id)throw new Error('نشست کاربر یا کسب‌وکار معتبر نیست؛ دوباره وارد شوید.');
+   const data=Object.fromEntries(new FormData(form));const amount=Number(data.amount);
+   if(!Number.isFinite(amount)||amount<=0)throw new Error('مبلغ باید بزرگ‌تر از صفر باشد.');
+   const type=data.type;let payload;
+   if(type==='transfer'){
+    if(String(data.fromCashboxId)===String(data.toCashboxId))throw new Error('حساب مبدأ و مقصد باید متفاوت باشند.');
+    const from=cashboxes.find(x=>String(x.id)===String(data.fromCashboxId));const to=cashboxes.find(x=>String(x.id)===String(data.toCashboxId));
+    if(!from||!to)throw new Error('حساب مبدأ یا مقصد معتبر نیست.');
+    if(String(from.currency_id)!==String(to.currency_id))throw new Error('انتقال بین دو ارز متفاوت در این فرم پشتیبانی نمی‌شود؛ برای جلوگیری از ثبت نرخ تبدیل اشتباه، دو حساب باید ارز یکسان داشته باشند.');
+    payload={business_id:activeBusinessId,operation_type:'transfer',from_cashbox_id:from.id,to_cashbox_id:to.id,source_amount:amount,destination_amount:amount,exchange_rate:1,operation_date:new Date(data.date+'T12:00:00').toISOString(),description:String(data.description||'').trim()};
+   }else{
+    const cashbox=cashboxes.find(x=>String(x.id)===String(data.cashboxId));if(!cashbox)throw new Error('صندوق انتخاب‌شده معتبر نیست.');
+    const isIncome=type==='income';payload={business_id:activeBusinessId,operation_type:isIncome?'receipt':'payment',from_cashbox_id:isIncome?null:cashbox.id,to_cashbox_id:isIncome?cashbox.id:null,source_amount:isIncome?null:amount,destination_amount:isIncome?amount:null,operation_date:new Date(data.date+'T12:00:00').toISOString(),description:String(data.description||'').trim()};
+   }
+   if(id){const result=await supabaseClient.from('financial_operations').update(payload).eq('id',id).eq('business_id',activeBusinessId).eq('status','draft').select('id').single();if(result.error)throw result.error;}
+   else{const result=await supabaseClient.from('financial_operations').insert({...payload,status:'draft',created_by:activeUser.id}).select('id').single();if(result.error)throw result.error;}
+   await loadFinanceFromSupabase();saveDB();closeModal();renderFinance();toast('پیش‌نویس عملیات مالی در پایگاه داده ذخیره شد. برای اثرگذاری بر مانده حساب، آن را ثبت نهایی کنید.');
+  }catch(error){console.error('Finance save error:',error);toast('ذخیره عملیات انجام نشد: '+(error.message||'خطای نامشخص'));button.disabled=false;button.textContent='ذخیره پیش‌نویس';}
+ };
+}
+async function postFinanceOperation(id){
+ const operation=(db.finance||[]).find(x=>String(x.id)===String(id));
+ if(!operation){toast('تراکنش موردنظر پیدا نشد.');return;}
+ if(operation.status!=='draft'){toast('این تراکنش قبلاً ثبت نهایی شده یا قابل ثبت نیست.');return;}
+ if(!await showFinancePostConfirm())return;
+ try{
+  // تمام انواع عملیات (receipt/payment/transfer) از RPC واحد عبور می‌کنند.
+  // تابع دیتابیس باید نوع transfer را نیز پشتیبانی کند.
+  const result=await supabaseClient.rpc('post_financial_operation',{p_operation_id:id});
+  if(result.error)throw result.error;
+  await loadFinanceFromSupabase();
+  saveDB();
+  renderFinance();
+  const payload=result.data||{};
+  toast(payload.entry_number?('ثبت نهایی انجام شد؛ شماره سند: '+payload.entry_number):'ثبت نهایی و صدور سند حسابداری انجام شد.');
+ }catch(error){
+  console.error('Finance posting error:',error);
+  toast('ثبت نهایی انجام نشد: '+(error.message||'خطای نامشخص'));
+ }
+}
+
+function renderFinance(){
+ renderCashboxes();
+ const search=(document.getElementById("financeSearch")?.value||'').toLowerCase();
+ const rows=db.finance.filter(x=>
+  String(x.description||'').toLowerCase().includes(search)||
+  String(x.operationNumber||'').includes(search)||
+  String(x.type||'').toLowerCase().includes(search)
+ );
+ document.getElementById("financeTable").innerHTML=
+ rows.length?rows.map(x=>{
+  return `
+ <tr>
+  <td><span class="badge">${x.type==="income"?'دریافت':(x.type==='transfer'?'انتقال وجه':'پرداخت')}</span></td>
+  <td>${safe(x.description)}</td>
+  <td>${money(x.amount)}</td>
+  <td>${safe(x.date)}</td>
+  <td><span class="badge">${x.status==='posted'?'ثبت نهایی':(x.status==='cancelled'?'لغوشده':'پیش‌نویس')}</span></td>
+  <td>
+   ${x.status==='draft'?`<button class="edit-btn" onclick="openFinance('${safe(x.id)}')">ویرایش</button>`:'—'}
+   ${x.status==='draft'?`<button class="primary-btn" onclick="postFinanceOperation('${safe(x.id)}')">ثبت نهایی</button>`:''}
+   ${x.status==='draft'?`<button class="danger-btn" onclick="removeRecord('finance','${safe(x.id)}')">لغو</button>`:''}
+   ${x.status==='posted'&&x.journal_entry_id?`<span class="badge">سند صادر شد</span>`:''}
+  </td>
+ </tr>`;
+ }).join(""):emptyRow(6);
+}
+
+/* =========================
+   IRAN FREE-MARKET CURRENCY TICKER
+   Independent display only; does not modify Supabase currencies.
+========================= */
+const MARKET_RATE_ENDPOINT='https://nerkhara.com/api/v1/latest.json';
+const MARKET_CURRENCIES=[
+ {id:'usd',code:'USD',name:'دلار آمریکا',flag:'🇺🇸',glow:'#35a7ff'},
+ {id:'eur',code:'EUR',name:'یورو',flag:'🇪🇺',glow:'#7d8cff'},
+ {id:'gbp',code:'GBP',name:'پوند انگلیس',flag:'🇬🇧',glow:'#a58aff'},
+ {id:'aed',code:'AED',name:'درهم امارات',flag:'🇦🇪',glow:'#19c995'},
+ {id:'try',code:'TRY',name:'لیر ترکیه',flag:'🇹🇷',glow:'#ff7187'},
+ {id:'iqd',code:'IQD',name:'دینار عراق',flag:'🇮🇶',glow:'#d6b45c'}
+];
+let marketRefreshTimer=null;
+let marketLastGoodRates=null;
+let marketLastSourceTime=null;
+function marketNumber(value){
+ const n=Number(value);
+ return Number.isFinite(n)?new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(n):'—';
+}
+function marketTime(value){
+ if(!value)return '—';
+ const date=new Date(/Z$|[+-]\d\d:\d\d$/.test(value)?value:value+'Z');
+ if(Number.isNaN(date.getTime()))return '—';
+ return date.toLocaleString('fa-IR',{dateStyle:'medium',timeStyle:'short'});
+}
+function renderMarketRates(items,sourceTime){
+ const host=document.getElementById('marketBubbles');
+ if(!host)return;
+ const byId=new Map((items||[]).map(item=>[String(item.id),item]));
+ const cards=MARKET_CURRENCIES.map(currency=>{
+  const item=byId.get(currency.id);
+  const price=item&&Number(item.price);
+  if(!item||!Number.isFinite(price)||price<=0)return '';
+  const change=Number(item.change_pct);
+  const hasChange=Number.isFinite(change);
+  const changeClass=hasChange?(change>0?'up':change<0?'down':''):'',changeText=hasChange?((change>0?'+':'')+change.toLocaleString('fa-IR',{maximumFractionDigits:2})+'٪'):'بدون تغییرات';
+  // NerkhAra quotes IQD per one dinar (about 195 toman). In the dashboard,
+  // display the more familiar market lot: 1,000 Iraqi dinars.
+  const displayMultiplier=currency.id==='iqd'?1000:1;
+  const toman=Math.round(price*displayMultiplier),rial=toman*10;
+  const unitLabel=currency.id==='iqd'?'تومان · هر ۱۰۰۰ دینار':'تومان';
+  const rialLabel=currency.id==='iqd'?'معادل ریالیِ ۱۰۰۰ دینار':'معادل ریالی';
+  return `<article class="market-bubble" style="--bubble-glow:${currency.glow}">
+   <div class="market-bubble-top"><div class="market-currency"><span class="market-flag">${currency.flag}</span><div><div class="market-name">${currency.name}</div><div class="market-code">${currency.code}</div></div></div><span class="market-change ${changeClass}">${changeText}</span></div>
+   <div class="market-price">${marketNumber(toman)}</div><div class="market-unit">${unitLabel}</div>
+   <div class="market-secondary"><span>${rialLabel}</span><strong>${marketNumber(rial)} ریال</strong></div>
+  </article>`;
+ }).join('');
+ host.innerHTML=cards||'<div class="empty" style="grid-column:1/-1">نرخ معتبری از منبع دریافت نشد.</div>';
+ const status=document.getElementById('marketStatus');
+ const stale=(items||[]).some(x=>MARKET_CURRENCIES.some(c=>c.id===x.id)&&x.stale===true);
+ status.textContent=stale?'برخی نرخ‌ها قدیمی هستند؛ با احتیاط مشاهده کنید.':'نرخ‌ها با موفقیت دریافت شدند.';
+ status.classList.toggle('error',stale);
+ document.getElementById('marketUpdatedAt').textContent='آخرین بروزرسانی منبع: '+marketTime(sourceTime);
+}
+async function refreshMarketRates(manual=false){
+ const button=document.getElementById('marketRefreshButton');
+ const status=document.getElementById('marketStatus');
+ if(button){button.disabled=true;button.textContent='در حال دریافت...';}
+ try{
+  const response=await fetch(MARKET_RATE_ENDPOINT,{method:'GET',cache:'no-store',headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error('پاسخ سرویس نرخ ارز ('+response.status+')');
+  const data=await response.json();
+  if(!data||!Array.isArray(data.items))throw new Error('ساختار اطلاعات نرخ ارز معتبر نیست.');
+  const valid=data.items.filter(item=>MARKET_CURRENCIES.some(c=>c.id===item.id)&&Number.isFinite(Number(item.price))&&Number(item.price)>0);
+  if(!valid.length)throw new Error('قیمت معتبر برای ارزهای انتخاب‌شده دریافت نشد.');
+  marketLastGoodRates=valid;
+  marketLastSourceTime=valid.reduce((latest,item)=>!latest||String(item.updated_utc||'')>String(latest)?(item.updated_utc||latest):latest,null)||data.generated_utc||null;
+  renderMarketRates(valid,marketLastSourceTime);
+ }catch(error){
+  console.error('Market rates error:',error);
+  if(marketLastGoodRates){
+   renderMarketRates(marketLastGoodRates,marketLastSourceTime);
+   status.textContent='اتصال موقتاً برقرار نشد؛ آخرین نرخ دریافت‌شده نمایش داده می‌شود.';
+  }else{
+   document.getElementById('marketBubbles').innerHTML='<div class="empty" style="grid-column:1/-1">دریافت نرخ‌ها ممکن نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید.</div>';
+   status.textContent='خطا در دریافت اطلاعات بازار';
+  }
+  status.classList.add('error');
+  if(manual)toast('دریافت نرخ ارز انجام نشد: '+(error.message||'خطای ارتباط'));
+ }
+ finally{
+  if(button){button.disabled=false;button.textContent='↻ بروزرسانی نرخ‌ها';}
+ }
+}
+const MARKET_HISTORY_ENDPOINT='https://nerkhara.com/api/v1/history/';
+let marketHistoryRequest=0;
+function renderMarketHistory(history, currency, days){
+ const host=document.getElementById('marketChart');
+ const summary=document.getElementById('marketChartSummary');
+ if(!host)return;
+ const points=(history.points||[]).filter(p=>Array.isArray(p)&&p.length>=2&&Number.isFinite(Number(p[1]))&&Number(p[1])>0).slice(-days);
+ if(points.length<2){host.innerHTML='<div class="market-chart-message">برای این ارز در بازه انتخاب‌شده داده کافی وجود ندارد.</div>';return;}
+ const displayMultiplier=currency.id==='iqd'?1000:1;
+ const values=points.map(p=>Number(p[1])*displayMultiplier);
+ const min=Math.min(...values),max=Math.max(...values),span=(max-min)||Math.max(max*.02,1);
+ const w=760,h=220,left=58,right=16,top=16,bottom=34,plotW=w-left-right,plotH=h-top-bottom;
+ const x=i=>left+(i/(points.length-1))*plotW;
+ const y=v=>top+((max-v)/span)*plotH;
+ const path=values.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
+ const area=path+' L '+x(values.length-1).toFixed(1)+' '+(top+plotH)+' L '+left+' '+(top+plotH)+' Z';
+ const labels=[0,Math.floor((points.length-1)/2),points.length-1];
+ const grid=[0,.5,1].map(t=>{const yy=top+t*plotH,val=max-t*span;return `<line x1="${left}" y1="${yy}" x2="${w-right}" y2="${yy}" stroke="currentColor" opacity=".13" stroke-dasharray="4 5"/><text x="${left-8}" y="${yy+4}" text-anchor="end" fill="currentColor" opacity=".65" font-size="10">${marketNumber(val)}</text>`;}).join('');
+ const xLabels=labels.map(i=>`<text x="${x(i)}" y="${h-9}" text-anchor="middle" fill="currentColor" opacity=".65" font-size="10">${String(points[i][0]).slice(5)}</text>`).join('');
+ const first=values[0],last=values[values.length-1],change=((last-first)/first)*100;
+ const changeText=(change>0?'+':'')+change.toLocaleString('fa-IR',{maximumFractionDigits:2})+'٪';
+ const chartUnit=currency.id==='iqd'?'تومان برای هر ۱۰۰۰ دینار':'تومان';
+ summary.textContent=`${currency.name} · قیمت پایانی بازه: ${marketNumber(last)} ${chartUnit} · تغییر بازه: ${changeText} · میانگین روزانه`;
+ host.innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="نمودار تاریخی ${currency.name}"><defs><linearGradient id="marketChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="${currency.glow}" stop-opacity=".32"/><stop offset="100%" stop-color="${currency.glow}" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#marketChartFill)"/><path d="${path}" fill="none" stroke="${currency.glow}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${x(values.length-1)}" cy="${y(last)}" r="5" fill="${currency.glow}" stroke="var(--card)" stroke-width="2"/>${xLabels}</svg>`;
+}
+async function loadMarketHistory(){
+ const host=document.getElementById('marketChart');
+ const select=document.getElementById('marketChartCurrency');
+ const range=document.getElementById('marketChartRange');
+ if(!host||!select||!range)return;
+ const id=select.value,days=Math.max(7,Math.min(90,Number(range.value)||30));
+ const currency=MARKET_CURRENCIES.find(c=>c.id===id);
+ const request=++marketHistoryRequest;
+ host.innerHTML='<div class="market-chart-message">در حال دریافت تاریخچه قیمت‌ها...</div>';
+ try{
+  const response=await fetch(MARKET_HISTORY_ENDPOINT+encodeURIComponent(id)+'.json',{cache:'no-store',headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  if(request!==marketHistoryRequest)return;
+  if(!data||!Array.isArray(data.points))throw new Error('ساختار تاریخچه معتبر نیست');
+  renderMarketHistory(data,currency,days);
+ }catch(error){
+  if(request!==marketHistoryRequest)return;
+  console.error('Market history error:',error);
+  host.innerHTML='<div class="market-chart-message">دریافت تاریخچه قیمت ممکن نشد؛ کمی بعد دوباره تلاش کنید.</div>';
+ }
+}
+
+function startMarketRateUpdates(){
+ if(marketRefreshTimer)clearInterval(marketRefreshTimer);
+ refreshMarketRates(false);
+ loadMarketHistory();
+ marketRefreshTimer=setInterval(()=>{
+  if(!document.hidden)refreshMarketRates(false);
+ },10*60*1000);
+}
+
+/* =========================
+   CURRENCIES
+========================= */
+
+function openCurrency(){
+ toast('فهرست ارزها از جدول مرکزی currencies خوانده می‌شود و از این داشبورد به‌صورت محلی تغییر داده نمی‌شود.');
+}
+
+function renderCurrencies(){
+ const rows=cloudCurrencies||[];
+ document.getElementById('currenciesTable').innerHTML=rows.map(x=>`
+  <tr><td>${safe(x.name_fa||x.name_en||x.code)}</td><td>${safe(x.symbol||x.code)}</td><td>—</td><td><span class="badge">متصل به Supabase</span></td></tr>
+ `).join('')||emptyRow(4);
+}
+
+/* =========================
+   DELETE
+========================= */
+
+let deleteConfirmResolver=null;
+function showFinancePostConfirm(){
+ const overlay=document.getElementById('deleteConfirmOverlay');
+ if(!overlay)return Promise.resolve(false);
+ const title=document.getElementById('deleteConfirmTitle');
+ const message=overlay.querySelector('.delete-confirm-card p');
+ const icon=overlay.querySelector('.delete-confirm-icon');
+ const no=overlay.querySelector('.delete-confirm-no');
+ const yes=overlay.querySelector('.delete-confirm-yes');
+ title.textContent='تأیید ثبت نهایی تراکنش';
+ message.textContent='آیا این تراکنش ثبت نهایی شود و سند حسابداری آن به‌صورت خودکار صادر گردد؟ پس از ثبت نهایی، ویرایش مستقیم امکان‌پذیر نیست.';
+ icon.textContent='✓';
+ no.textContent='خیر، فعلاً نه';
+ yes.textContent='بله، ثبت نهایی شود';
+ yes.classList.add('post-confirm-yes');
+ overlay.classList.add('open');
+ return new Promise(resolve=>{deleteConfirmResolver=resolve;});
+}
+function showDeleteConfirm(){
+ const overlay=document.getElementById('deleteConfirmOverlay');
+ if(!overlay)return Promise.resolve(window.confirm('آیا از حذف این اطلاعات مطمئن هستید؟'));
+ overlay.classList.add('open');
+ return new Promise(resolve=>{deleteConfirmResolver=resolve;});
+}
+function resolveDeleteConfirm(confirmed){
+ const overlay=document.getElementById('deleteConfirmOverlay');
+ if(overlay){
+  overlay.classList.remove('open');
+  document.getElementById('deleteConfirmTitle').textContent='تأیید حذف اطلاعات';
+  overlay.querySelector('.delete-confirm-card p').innerHTML='آیا از حذف این اطلاعات اطمینان دارید؟<br>این عملیات را فقط در صورت اطمینان تأیید کنید.';
+  overlay.querySelector('.delete-confirm-icon').textContent='⌫';
+  overlay.querySelector('.delete-confirm-no').textContent='خیر، انصراف';
+  const yes=overlay.querySelector('.delete-confirm-yes');
+  yes.textContent='بله، حذف شود';
+  yes.classList.remove('post-confirm-yes');
+ }
+ if(deleteConfirmResolver){const resolve=deleteConfirmResolver;deleteConfirmResolver=null;resolve(!!confirmed);}
+}
+
+async function removeRecord(type,id){
+
+ if(!await showDeleteConfirm())return;
+
+ if(type==="products"){
+  (async()=>{
+   try{
+    if(!activeBusinessId)throw new Error('اتصال کسب‌وکار برقرار نیست.');
+    const result=await supabaseClient.from('products').delete().eq('id',id).eq('business_id',activeBusinessId);
+    if(result.error)throw result.error;
+    await loadProductsFromSupabase();saveDB();renderAll();toast('کالا از حساب شما حذف شد.');
+   }catch(error){
+    console.error('Product delete error:',error);
+    toast('حذف کالا انجام نشد: '+(error.message||'خطای نامشخص'));
+   }
+  })();
+  return;
+ }
+
+ if(type==="customer"||type==="supplier"){
+  (async()=>{
+   try{
+    if(!activeBusinessId)throw new Error('اتصال کسب‌وکار برقرار نیست.');
+    let result;
+    if(type==="supplier"){
+     // Keep historical purchase invoices intact: archive the supplier instead of
+     // physically deleting a row that may be referenced by invoices.
+     result=await supabaseClient.from('suppliers').update({is_active:false})
+      .eq('id',id).eq('business_id',activeBusinessId).select('id').single();
+    }else{
+     result=await supabaseClient.from('customers').delete()
+      .eq('id',id).eq('business_id',activeBusinessId);
+    }
+    if(result.error)throw result.error;
+    await loadPeopleFromSupabase();saveDB();renderAll();
+    toast(type==="supplier"?'تأمین‌کننده از فهرست فعال حذف شد؛ سوابق فاکتورهای قبلی حفظ شدند.':'مشتری از حساب شما حذف شد.');
+   }catch(error){
+    console.error('People delete error:',error);
+    toast('حذف انجام نشد: '+(error.message||'خطای نامشخص'));
+   }
+  })();
+  return;
+ }
+
+ if(type==="finance"){
+  try{
+   if(!activeBusinessId)throw new Error('اتصال کسب‌وکار برقرار نیست.');
+   const operation=(db.finance||[]).find(x=>String(x.id)===String(id));
+   if(!operation)throw new Error('تراکنش در فهرست فعلی پیدا نشد؛ ابتدا اطلاعات را بروزرسانی کنید.');
+   if(operation.status!=='draft')throw new Error('تراکنش ثبت نهایی‌شده قابل حذف نیست؛ برای اصلاح آن باید سند معکوس/اصلاحی صادر شود.');
+   const result=await supabaseClient.from('financial_operations')
+    .delete().eq('id',id).eq('business_id',activeBusinessId).eq('status','draft').select('id').maybeSingle();
+   if(result.error)throw result.error;
+   if(!result.data)throw new Error('تراکنش حذف نشد؛ احتمالاً مجوز DELETE در سیاست‌های Supabase وجود ندارد یا رکورد دیگر پیش‌نویس نیست.');
+   await loadFinanceFromSupabase();saveDB();renderAll();
+   toast('پیش‌نویس تراکنش حذف شد.');
+  }catch(error){
+   console.error('Finance delete error:',error);
+   toast('حذف تراکنش انجام نشد: '+(error.message||'خطای نامشخص'));
+  }
+  return;
+ }
+
+ if(type==="sale"||type==="purchase"){
+  (async()=>{
+   let product=null,stockBefore=null,previousStatus=null;
+   try{
+    if(!activeBusinessId)throw new Error('اتصال کسب‌وکار برقرار نیست.');
+    const list=type==="sale"?db.sales:db.purchases;
+    const item=list.find(x=>String(x.id)===String(id));
+    if(!item)throw new Error('فاکتور موردنظر پیدا نشد.');
+    product=db.products.find(x=>String(x.id)===String(item.productId));
+    previousStatus=item.status||'draft';
+    if(String(previousStatus).toLowerCase()!=='draft'){
+     throw new Error('فاکتور نهایی‌شده قابل لغو مستقیم نیست؛ برای اصلاح آن باید سند معکوس/اصلاحی صادر شود.');
+    }
+
+    // Cancel rather than physically delete: this preserves linked payments and audit history.
+    const cancelResult=await supabaseClient.from('invoices')
+     .update({status:'cancelled'}).eq('id',id).eq('business_id',activeBusinessId).select('id').single();
+    if(cancelResult.error)throw cancelResult.error;
+
+    if(product&&Number(item.qty)>0){
+     stockBefore=Number(product.stock);
+     const delta=type==="sale"?Number(item.qty):-Number(item.qty);
+     const next=stockBefore+delta;
+     if(next<0)throw new Error('لغو این فاکتور باعث موجودی منفی می‌شود؛ ابتدا موجودی را بررسی کنید.');
+     const stockResult=await supabaseClient.from('products').update({stock:next})
+      .eq('id',product.id).eq('business_id',activeBusinessId).select('id').single();
+     if(stockResult.error)throw stockResult.error;
+    }
+    await Promise.all([loadInvoicesFromSupabase(),loadProductsFromSupabase()]);
+    saveDB();renderAll();
+    toast(product||!Number(item.qty)?'فاکتور با حفظ سوابق لغو شد.':'فاکتور لغو شد؛ ارتباط کالا مشخص نبود، موجودی انبار را دستی بررسی کنید.');
+   }catch(error){
+    if(typeof stockBefore==='number'&&product){
+     await supabaseClient.from('products').update({stock:stockBefore})
+      .eq('id',product.id).eq('business_id',activeBusinessId);
+    }
+    if(previousStatus){
+     await supabaseClient.from('invoices').update({status:previousStatus})
+      .eq('id',id).eq('business_id',activeBusinessId);
+    }
+    console.error('Invoice cancellation error:',error);
+    toast('لغو فاکتور انجام نشد: '+(error.message||'خطای نامشخص'));
+    try{await Promise.all([loadInvoicesFromSupabase(),loadProductsFromSupabase()]);renderAll();}catch(refreshError){console.error(refreshError);}
+   }
+  })();
+  return;
+ }
+
+ const list=db[type];
+
+ if(!Array.isArray(list))return;
+
+ const index=list.findIndex(x=>x.id===id);
+
+ if(index>=0)list.splice(index,1);
+
+ saveDB();
+ renderAll();
+
+ toast("اطلاعات حذف شد.");
+}
+
+/* =========================
+   MODAL
+========================= */
+
+function openModal(title,content){
+ document.getElementById("modalTitle").textContent=title;
+ document.getElementById("modalContent").innerHTML=content;
+ document.getElementById("modal").classList.add("open");
+}
+
+function closeModal(){
+ document.getElementById("modal").classList.remove("open");
+ document.getElementById("modalContent").innerHTML="";
+}
+
+function toast(message){
+ const element=document.getElementById("toast");
+ element.textContent=message;
+ element.classList.add("show");
+
+ setTimeout(()=>{
+  element.classList.remove("show");
+ },2800);
+}
+
+/* =========================
+   CLOUD REFRESH & REPORT EXPORTS
+========================= */
+async function refreshCloudData(){
+ const button=document.getElementById('refreshCloudButton');
+ if(!activeBusinessId){toast('اتصال کسب‌وکار برقرار نیست.');return;}
+ if(button){button.disabled=true;button.textContent='در حال بروزرسانی...';}
+ try{
+  aryaLogActivity("بروزرسانی اطلاعات ابری","درخواست دریافت اطلاعات از Supabase");
+  await loadPeopleFromSupabase();
+  await loadProductsFromSupabase();
+  gateProgress('در حال دریافت واحدهای پولی...');
+  await withConnectionTimeout(loadCurrenciesFromSupabase(),20000,'بارگذاری واحدهای پولی');
+  gateProgress('در حال دریافت صندوق‌ها و اطلاعات مالی...');
+  await withConnectionTimeout(loadFinanceFromSupabase(),25000,'بارگذاری اطلاعات مالی');
+  gateProgress('در حال دریافت فاکتورها...');
+  await withConnectionTimeout(loadInvoicesFromSupabase(),25000,'بارگذاری فاکتورها');
+  gateProgress('در حال آماده‌سازی گزارش‌های حسابداری...');
+  await withConnectionTimeout(loadAccountingReportsFromSupabase(),25000,'بارگذاری گزارش‌های حسابداری');
+  saveDB();renderAll();toast('اطلاعات از پایگاه داده بروزرسانی شد.');
+ }catch(error){console.error('Cloud refresh error:',error);toast('بروزرسانی کامل نشد: '+(error.message||'خطای نامشخص'));}
+ finally{if(button){button.disabled=false;button.textContent='⟳ بروزرسانی اطلاعات';}}
+}
+function downloadCSV(filename,headers,rows){
+ const quote=value=>'"'+String(value??'').replace(/"/g,'""')+'"';
+ const content='\uFEFF'+[headers,...rows].map(row=>row.map(quote).join(',')).join('\r\n');
+ const blob=new Blob([content],{type:'text/csv;charset=utf-8;'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function exportInvoicesCSV(){
+ aryaLogActivity("خروجی فاکتورها","CSV");
+ const rows=[...db.sales.map(x=>['فروش',x.number,x.name,x.date,x.total,x.status]),...db.purchases.map(x=>['خرید',x.number,x.name,x.date,x.total,x.status])];
+ downloadCSV('arya-invoices.csv',['نوع','شماره فاکتور','طرف حساب','تاریخ','مبلغ','وضعیت'],rows);
+}
+function exportFinanceCSV(){
+ aryaLogActivity("خروجی تراکنش‌ها","CSV");
+ const rows=db.finance.map(x=>[x.operationNumber,x.type==='income'?'دریافت':'پرداخت',x.description,x.date,x.amount,x.status]);
+ downloadCSV('arya-finance.csv',['شماره تراکنش','نوع','شرح','تاریخ','مبلغ','وضعیت'],rows);
+}
+
+/* =========================
+   ARYA FINAL FEATURES
+========================= */
+const ARYA_ACTIVITY_KEY='arya_activity_log_v1';
+function aryaReadActivity(){try{return JSON.parse(localStorage.getItem(ARYA_ACTIVITY_KEY)||'[]')}catch(e){return []}}
+function aryaLogActivity(action,detail=''){
+ const rows=aryaReadActivity();rows.unshift({at:new Date().toISOString(),action:String(action),detail:String(detail)});
+ localStorage.setItem(ARYA_ACTIVITY_KEY,JSON.stringify(rows.slice(0,250)));
+}
+function renderAryaActivity(){
+ const body=document.getElementById('aryaActivityTable');if(!body)return;const rows=aryaReadActivity();
+ body.innerHTML=rows.length?rows.map(x=>`<tr><td>${safe(new Date(x.at).toLocaleString('fa-IR'))}</td><td>${safe(x.action)}</td><td>${safe(x.detail||'—')}</td></tr>`).join(''):emptyRow(3);
+}
+function exportAryaActivity(){const rows=aryaReadActivity().map(x=>[new Date(x.at).toLocaleString('fa-IR'),x.action,x.detail]);downloadCSV('arya-activity-log.csv',['زمان','فعالیت','جزئیات'],rows);}
+function renderAryaNotifications(){
+ const list=document.getElementById('aryaNoticeList');if(!list)return;
+ const notices=[];
+ (db.products||[]).forEach(p=>{if(Number(p.stock)<=Number(p.minStock??5))notices.push({kind:'danger',title:'کمبود موجودی کالا',detail:`${p.name||'کالای بدون نام'} — موجودی ${formatNumber(p.stock)}، حداقل مجاز ${formatNumber(p.minStock??5)}`,tag:'انبار'});});
+ (accountingReports.invoiceBalances||[]).filter(x=>Number(x.remaining_amount||0)>0).forEach(x=>{const sale=['sale','sales','فروش'].includes(String(x.invoice_type||'').toLowerCase());const person=(sale?db.customers:db.suppliers).find(p=>String(p.id)===String(sale?x.customer_id:x.supplier_id));notices.push({kind:'warn',title:sale?'مانده دریافتنی فاکتور فروش':'مانده پرداختنی فاکتور خرید',detail:`فاکتور ${x.invoice_number||x.invoice_id||''} — ${person?.name||'طرف حساب نامشخص'} — مانده ${formatNumber(x.remaining_amount)}`,tag:'مالی'});});
+ document.getElementById('aryaNoticeTotal').textContent=formatNumber(notices.length);document.getElementById('aryaNoticeStock').textContent=formatNumber(notices.filter(x=>x.tag==='انبار').length);document.getElementById('aryaNoticeDebt').textContent=formatNumber(notices.filter(x=>x.tag==='مالی').length);
+ document.getElementById('aryaNotificationCount').textContent=formatNumber(notices.length);
+ list.innerHTML=notices.length?notices.map(n=>`<div class="arya-notice ${n.kind}"><div><strong>${safe(n.title)}</strong><div class="muted">${safe(n.detail)}</div></div><span class="arya-pill">${safe(n.tag)}</span></div>`).join(''):'<div class="arya-notice ok"><strong>مورد هشداری بر اساس داده‌های فعلی پیدا نشد.</strong><span class="arya-pill">همه‌چیز آرام است</span></div>';
+}
+function renderAryaAnalytics(){
+ const sales=(db.sales||[]).reduce((a,x)=>a+Number(x.total||0),0),purchases=(db.purchases||[]).reduce((a,x)=>a+Number(x.total||0),0);
+ const put=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=money(v)};put('aryaAnalyticSales',sales);put('aryaAnalyticPurchases',purchases);put('aryaAnalyticDifference',sales-purchases);
+ const host=document.getElementById('aryaAnalyticsChart');if(!host)return;
+ const items=[...(db.sales||[]).slice(-6).map(x=>({label:'فروش '+(x.number||''),value:Number(x.total||0),type:'فروش'})),...(db.purchases||[]).slice(-6).map(x=>({label:'خرید '+(x.number||''),value:Number(x.total||0),type:'خرید'}))].slice(-6);
+ const max=Math.max(1,...items.map(x=>x.value));host.innerHTML=items.length?items.map(x=>`<div class="arya-bar-wrap" title="${safe(x.label)}: ${formatNumber(x.value)}"><div class="arya-bar" style="height:${Math.max(5,x.value/max*125)}px"></div><small>${safe(x.type)}</small></div>`).join(''):'<span class="muted">هنوز فاکتوری برای نمایش وجود ندارد.</span>';
+}
+function printAryaReport(){showPage('reports');setTimeout(()=>window.print(),150)}
+function renderAryaSecurity(){const a=document.getElementById('aryaAuthStatus'),b=document.getElementById('aryaBusinessStatus');if(a)a.textContent=activeUser?'ورود تأییدشده':'نامشخص';if(b)b.textContent=activeBusinessId||'—'}
+
+/* =========================
+   SETTINGS & BACKUP
+========================= */
+
+async function saveSettings(){
+ const name=String(document.getElementById('businessName').value||'').trim();
+ const baseCurrency=document.getElementById('baseCurrency').value;
+ if(!name){toast('نام کسب‌وکار را وارد کنید.');return;}
+ try{
+  if(!activeBusinessId)throw new Error('اتصال کسب‌وکار برقرار نیست.');
+  const result=await supabaseClient.from('businesses').update({business_name:name}).eq('id',activeBusinessId).select('id,business_name').single();
+  if(result.error)throw result.error;
+  activeBusiness.business_name=result.data.business_name;db.settings.businessName=result.data.business_name;db.settings.baseCurrency=baseCurrency;saveDB();
+  toast('نام کسب‌وکار در Supabase و واحد پول پایه در تنظیمات داشبورد ذخیره شد.');
+ }catch(error){console.error('Settings save error:',error);toast('ذخیره تنظیمات انجام نشد: '+(error.message||'خطای نامشخص'));}
+}
+
+function exportData(){
+ aryaLogActivity("تهیه نسخه پشتیبان محلی","فایل JSON از داده‌های محلی داشبورد ساخته شد.");
+ const blob=new Blob(
+  [JSON.stringify(db,null,2)],
+  {type:"application/json"}
+ );
+
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+
+ a.href=url;
+ a.download="AryaAccounting-Backup.json";
+ a.click();
+
+ URL.revokeObjectURL(url);
+ toast("نسخه پشتیبان آماده شد.");
+}
+
+function importData(event){
+
+ const file=event.target.files[0];
+ if(!file)return;
+
+ const reader=new FileReader();
+
+ reader.onload=()=>{
+  try{
+   const imported=JSON.parse(reader.result);
+
+   const required=[
+    "sales","purchases","customers",
+    "suppliers","products","finance",
+    "currencies","settings"
+   ];
+
+   if(!required.every(k=>Array.isArray(imported[k])||k==="settings")){
+    throw new Error("Invalid backup");
+   }
+
+   required.forEach(k=>{
+    if(imported[k]!==undefined)db[k]=imported[k];
+   });
+   if(Array.isArray(imported.cashboxes))db.cashboxes=imported.cashboxes;
+
+   saveDB();
+   renderAll();
+   toast("نسخه پشتیبان فقط در حافظه محلی بارگذاری شد؛ برای جلوگیری از بازنویسی ناخواسته، به Supabase ارسال نشد.");
+
+  }catch(e){
+   toast("فایل پشتیبان معتبر نیست.");
+  }
+ };
+
+ reader.readAsText(file);
+}
+
+/* =========================
+   THEME & LANGUAGE
+========================= */
+
+function toggleTheme(){
+ document.body.classList.toggle("light");
+
+ localStorage.setItem(
+  "sina_theme",
+  document.body.classList.contains("light")?"light":"dark"
+ );
+}
+
+function toggleLanguage(){
+
+ currentLang=currentLang==="fa"?"en":"fa";
+
+ document.documentElement.lang=currentLang;
+ document.documentElement.dir=currentLang==="fa"?"rtl":"ltr";
+
+ document.querySelectorAll("[data-fa]").forEach(el=>{
+  el.textContent=el.dataset[currentLang];
+ });
+
+ document.getElementById("pageTitle").textContent=
+ currentLang==="fa"?
+ titles.dashboard:"DASHBOARD";
+
+ document.getElementById("welcomeTitle").textContent=
+ currentLang==="fa"?
+ "به سیستم حسابداری آریا خوش آمدید":
+ "Welcome to Arya Accounting";
+
+ document.getElementById("welcomeDescription").textContent=
+ currentLang==="fa"?
+ "تمام کسب‌وکار خود را از یک پنل هوشمند مدیریت کنید.":
+ "Manage your entire business from one smart dashboard.";
+
+ renderAll();
+}
+
+/* =========================
+   RENDER ALL
+========================= */
+
+function renderAll(){
+
+ updateDashboard();
+
+ renderSales();
+ renderPurchases();
+
+ renderPeople("customer");
+ renderPeople("supplier");
+
+ renderProducts();
+ renderInventory();
+ renderFinance();
+ renderCurrencies();
+ renderAccountingReports();
+ renderAryaNotifications();
+ renderAryaAnalytics();
+ renderAryaSecurity();
+
+ document.getElementById("todayDate").textContent=
+ new Date().toLocaleDateString(
+  currentLang==="fa"?"fa-IR":"en-US",
+  {year:"numeric",month:"long",day:"numeric"}
+ );
+}
+
+/* =========================
+   STARTUP
+========================= */
+
+if(localStorage.getItem("sina_theme")==="light"){
+ document.body.classList.add("light");
+}
+
+document.getElementById("businessName").value=
+ db.settings.businessName;
+
+document.getElementById("baseCurrency").value=
+ db.settings.baseCurrency;
+
+(async function startAryaDashboard(){
+ try{
+  gateProgress('در حال بارگذاری کتابخانه امن اتصال...');
+  await withConnectionTimeout(loadSupabaseLibrary(),27000,'بارگذاری کتابخانه اتصال');
+  supabaseClient=window.supabase.createClient(
+   SUPABASE_URL,
+   SUPABASE_PUBLISHABLE_KEY,
+   {auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,flowType:'pkce'}}
+  );
+  gateProgress('کتابخانه آماده شد؛ در حال اتصال به حساب...');
+  const connected=await withConnectionTimeout(connectAccountAndBusiness(),90000,'راه‌اندازی داشبورد');
+  if(!connected) return;
+  document.getElementById("businessName").value=db.settings.businessName;
+  renderAll();
+  startMarketRateUpdates();
+  toast("اتصال حساب و کسب‌وکار برقرار شد.");
+ }catch(error){
+  console.error('Arya dashboard startup failed:',error);
+  gateMessage('اتصال داشبورد انجام نشد',String(error.message||error)+'\n\nصفحه را پس از بررسی اینترنت دوباره بارگذاری کنید. اگر خطا تکرار شد، متن همین پیام را ارسال کنید.',true);
+ }
+})();
+
+</script>
+
+</body>
+</html>
